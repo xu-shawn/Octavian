@@ -1,0 +1,24 @@
+# Plains at (0, 0), default world type.
+# Climates blurred at 3 x 3 centres, fitted to 284 real patches of 13.8M or more and as many sampler worlds of 22M.
+# Test run, floods lowered to count more finds: 162 patches of 14.1M+ and 60 of 15M+ in 885 s.
+target plains
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.1166
+gate continentalness -9 0.500 0.2499
+areagrid 768 1091 <= -0.5611
+areablur 400
+areachannel humidity -3.84548 0.41609
+areachannel continentalness 6.00000 1.00000
+areachannel temperature -0.15010 0.10193
+area humidity -8 <= -1.0493 -1.2551
+area continentalness -9 <= -1.5208 -1.7699
+area temperature -10 <= -1.9994 -2.4419
+window 5352
+flood 32 conn8 lowpass=-7 near=2 3.0
+flood 16 conn8 7.0
+flood 8 conn8 11.0
+flood 4 conn8 17.0
+candidate 17.2

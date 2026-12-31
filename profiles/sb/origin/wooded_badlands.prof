@@ -1,0 +1,32 @@
+# Wooded badlands at (0, 0), default world type.
+# Phase windows and soft areas, fitted to 1,600 sampler worlds with a patch of 12M or more at the origin.
+# Test run, floods lowered to count more finds: 416 patches of 9M+ and 49 of 10.2M+ in 3204 s.
+target wooded_badlands
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.500 0.137
+gate humidity -8 0.500 0.227
+gate continentalness -9 0.500 0.345
+phasecost 18.479 temperature -10 0.5 3.718 humidity -8 0.5 3.380 temperature -8 0.5 0.436 continentalness -9 0.5 1.538 erosion -9 0.5 1.375
+areablur 342
+areagrid 488.6 692.4 <= -19.853
+areachannel temperature 0.9363 0.1390
+areachannel continentalness 0.2781 0.0895
+areachannel erosion -0.2686 0.0862
+areachannel humidity 0.1500 0.0434
+area temperature -10 <= -21.009 -22.485
+area erosion -9 <= -23.495 -22.026
+area humidity -8 <= -23.499 -24.415
+area continentalness -9 <= -24.950 -25.905
+area temperature -8 <= -25.947 -25.965
+area continentalness -8 <= -25.957 -26.011
+area erosion -8 <= -26.069 -25.989
+area continentalness -7 <= -26.008 -25.985
+count 98 8 -5 32:3,64:7,96:11
+flood 24 conn8 lowpass=-6 near=2 5.202
+flood 8 conn8 near=2 8.543
+flood 4 conn8 10.2
+window 3908
+candidate 12

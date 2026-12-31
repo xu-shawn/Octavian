@@ -1,0 +1,18 @@
+# Beach at (0, 0), default world type.
+# The count and the first, cheap flood are fitted to 1,200 sampler worlds with a patch of 0.73M or more at the origin and 3,000 random seeds.
+target beach
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0 0.18
+gate weirdness -6 0 0.18
+cut continentalness -9,-8,-7 >= -0.306
+cut continentalness -9,-8,-7 <= 0.017
+cut erosion -9 >= -0.012
+cascade on   # the cuts that need no shift go before the origin test on the card: same finds, faster
+count 24 8 -5 32:1,64:4,96:7
+flood 6 conn8 lowpass=-5 near=2 0.1322
+flood 4 conn8 0.17
+candidate 0.52
+window 1500

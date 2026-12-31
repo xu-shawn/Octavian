@@ -1,0 +1,18 @@
+# Snowy beach at (0, 0), default world type.
+# Discs fitted to 1,600 real patches at the origin; the phases count only as a gate on temperature.
+# Test run, floods lowered to count more finds: 165 patches of 0.37M+ and 18 of 0.45M+ in 660 s.
+target snowy_beach
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.5 0.15
+disc temperature -10 -0.8250 0.1430 225:4 <= 2.200 z=1.70
+disc continentalness -9 -0.1850 0.1140 150:4 <= 3.800 z=1.25
+disc continentalness -9,-8,-7,-6 -0.1450 0.0320 0:1 <= 4.500 z=2.30
+disc erosion -9,-8 0.3350 0.1670 87:8 <= 5.000 z=0.95
+disc weirdness -7,-6,-5 0.1730 0.0890 0:1 abs <= 5.400 z=0.70
+count 23 8 -5 32:1,64:3,96:4,128:7,160:9
+flood 4 conn8 lowpass=-5 near=1 0.2
+candidate 0.45
+window 927

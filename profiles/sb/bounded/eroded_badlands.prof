@@ -1,0 +1,67 @@
+# Eroded badlands anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to the finds of a loose run.
+# Test run, floods lowered to count more finds: 548 patches of 6.5M+ and 28 of 7.4M+ in 662 s.
+target eroded_badlands
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 2.734 blur=218
+coarse humidity -8 -10.000 blur=218
+coarse erosion -9 -3.978 blur=218
+gate humidity -8 0.500 0.1586
+gate temperature -10 0.500 0.1586
+gate weirdness -7 0.500 0.2114
+gate erosion -9 0.5 0.404
+gate continentalness -9 0.500 0.5
+phasesum 0.8799 temperature -10 0.634 humidity -8 1.000 continentalness -9 0.589 continentalness -8 0.046 erosion -9 0.715 erosion -8 0.057 weirdness -7 0.842
+worthterm humidity -8 -66.43 blur=311
+worthterm continentalness -9 21.04 blur=330
+worthterm erosion -9 -24.02 blur=328
+worthterm temperature -10 15.11 blur=393
+worthterm weirdness -7 63.75 blur=287
+worthterm weirdness -6 44.37 blur=264
+worthterm erosion -8 -20.48 blur=343
+worthterm humidity -7 -60.48 blur=384
+worthterm continentalness -8 13.47 blur=327
+trait continentalness -9 -91.05 blur=359
+worth 1 0 sub=2 keep=0.235
+seq 0.03
+joint 0.04
+fine temperature -10 10.000
+fine erosion -9 -7.704
+fine humidity -8 -8.036
+fine continentalness -9 6.039
+fine weirdness -7 5.470
+fine temperature -8 9.173
+fine weirdness -6 2.102
+fine erosion -8 -3.424
+fine humidity -7 -3.445
+fine continentalness -8 2.028
+window 1627
+probe 16 6
+flood 32 conn8 4.622
+flood 16 conn8 4.651
+flood 8 conn8 5.088
+flood 4 5.865
+candidate 6.452
+table 512 512 exact screens=256:256
+scan 0.0006 1000 1024
+sites 64 0 80000
+share 60 5 0.1 32 100000
+soft -7 128 5 0.2
+order 1
+view -0.29107 0.03978   # humidity: 6.45 nats at the centroid of patches
+viewterm humidity -8 1 blur=350
+view 0.82862 0.09243   # temperature: 5.29 nats at the centroid of patches
+viewterm temperature -10 1 blur=420
+view -0.48318 0.08544   # erosion: 3.86 nats at the centroid of patches
+viewterm erosion -9 1 blur=350
+view 0.47687 0.09856   # continentalness: 2.99 nats at the centroid of patches
+viewterm continentalness -9 1 blur=350
+view 0.25459 0.04806   # weirdness: 2.78 nats at the centroid of patches
+viewterm weirdness -7 1 blur=350
+view 0.00000 0.33320 slope   # temperature: 0.62 nats at the centroid of patches
+viewterm temperature -10 1 blur=240
+viewterm temperature -8 1 blur=240
+lean 30:26:8:512

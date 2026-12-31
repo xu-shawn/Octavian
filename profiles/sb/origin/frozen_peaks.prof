@@ -1,0 +1,19 @@
+# Frozen peaks at (0, 0), default world type.
+# Phase windows and erosion cuts, with a phase cost before the cuts fitted to 1,173 real patches of 1.1M or more from worlds that nothing had chosen.
+# Test run, floods lowered to count more finds: 55 patches of 0.89M+ and 12 of 1.02M+ in 1320 s.
+target frozen_peaks
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.167
+gate erosion -9 0.500 0.22
+phasecost 4.8 weirdness -7 0.5 5.56 erosion -9 0.5 4.34 weirdness -6 0.5 1.40 continentalness -9 0.5 0.66 erosion -8 0.5 0.62 weirdness -5 0.0 0.14
+cut erosion -9 <= -0.5630
+cut erosion -9,-8 <= -0.7332
+flood 32 conn8 0.15
+flood 16 conn8 0.35
+flood 8 conn8 0.62
+flood 4 0.878
+candidate 1.0
+window 1500

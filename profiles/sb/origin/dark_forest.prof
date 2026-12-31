@@ -1,0 +1,21 @@
+# Dark forest at (0, 0), default world type.
+# Humidity and continentalness blurred at 3 x 3 centres around the origin, fitted to real patches of 5.8M or more found without a gate.
+# Test run, floods lowered to count more finds: 295 patches of 5.1M+ and 38 of 5.8M+ in 890 s.
+target dark_forest
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.1100
+areagrid 256 364 <= -14.2531
+areablur 270
+areachannel humidity 7.22057 0.30000
+areachannel continentalness 0.37200 0.10900
+area humidity -8 <= -14.9329 -15.5283
+area continentalness -9 <= -17.7234 -19.0424
+count 88 8 -5 32:2,64:5,96:8,128:12,160:16
+flood 16 conn8 lowpass=-4 near=2 4.0
+flood 8 3.272
+flood 4 5.353
+candidate 5.03
+window 1725

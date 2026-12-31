@@ -1,0 +1,44 @@
+# Desert anywhere inside the world border, default world type.
+# Worlds by their joint worth; views at the patches' centroids; low bars for the first floods.
+# Test run, floods lowered to count more finds: 75 patches of 86M+ and 12 of 92M+ in 664 s.
+target desert
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 1 blur=1024
+coarse continentalness -9 0.25 blur=512
+coarse erosion -9 0.41 blur=512
+phasesum 0.1 temperature -10 1
+worthterm temperature -10 68.641 blur=1251
+worthterm erosion -9 46.765 blur=1251
+worthterm continentalness -9 11.912 blur=1251
+worth 1 0 sub=2
+seq 0.0024
+joint 0.004
+fine temperature -10 1
+fine temperature -8 0.5
+fine continentalness -9 0.25
+fine erosion -9 0.41
+window 8000
+probe 16 6
+flood 64 conn8 10
+flood 16 conn8 42
+flood 4 74
+candidate 90
+table 1024 1024 exact screens=512:512
+scan 0.0008 1000 1024
+sites 64 0 80000
+share 378 5 0.1 128 100000
+order 1
+soft -7 300 9 0.18
+view 0.71886 0.05981   # temperature: 0.518 +- 0.051 over patches, +- 0.096 over the world; 14.80 nats
+viewterm temperature -10 1 blur=1425
+viewterm temperature -8 1 blur=570
+view 0.47908 0.09140   # erosion: 0.067 +- 0.034 over patches, +- 0.037 over the world; 1.66 nats
+viewterm erosion -9 1 blur=998
+viewterm erosion -8 1 blur=570
+view 0.00000 0.16072 slope   # temperature: +- 0.127 over patches, +- 0.207 over the world; 0.35 nats
+viewterm temperature -10 1 blur=570
+viewterm temperature -8 1 blur=570
+lean 18:18:1:512

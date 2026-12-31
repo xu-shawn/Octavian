@@ -1,0 +1,70 @@
+# Windswept forest anywhere inside the world border, default world type.
+# Behind the sequences, worlds by the worth of their exact octaves less their cost.
+# Test run, floods lowered to count more finds: 304 patches of 1.05M+ and 80 of 1.13M+ in 661 s.
+target windswept_forest
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -1.888 blur=83
+coarse humidity -8 10.000 blur=83
+coarse continentalness -9 4.495 blur=83
+coarse erosion -9 5.224 blur=83
+gate weirdness -6 0.5 0.213
+gate weirdness -7 0.5 0.125
+gate humidity -8 0.5 0.221
+gate erosion -9 0.5 0.2
+trait humidity -8 262.7 blur=75
+trait continentalness -9 35.54 blur=75
+trait erosion -9 99.61 blur=75
+trait erosion -8 182.3 blur=75
+trait weirdness -7 873 blur=75
+trait weirdness -6 937.2 blur=75
+fine erosion -9 9.084
+fine humidity -8 10.000
+fine continentalness -9 5.738
+fine temperature -10 -2.699
+fine humidity -7 7.041
+fine erosion -8 5.250
+fine continentalness -8 4.364
+fine continentalness -7 2.780
+window 1500
+probe 16 6
+flood 8 conn8 0.72
+flood 4 0.8
+candidate 0.95
+sites 64 0 80000
+share 24 5 0.3 32 100000
+order 1
+seq 0.004
+jointcost 0.4 0.1 16 1
+table 256 256 exact screens=128:128
+scan 0.0006 1000 1024
+view 0.39259 0.08173
+viewterm humidity -8 1 blur=145
+viewterm humidity -7 1 blur=145
+view 0.68143 0.10269 abs
+viewterm weirdness -7 1 blur=145
+viewterm weirdness -6 1 blur=145
+view 0.48069 0.04699
+viewterm erosion -9 1 blur=102
+viewterm erosion -8 1 blur=102
+view 0.55607 0.14771
+viewterm continentalness -9 1 blur=145
+viewterm continentalness -8 1 blur=145
+view 0.38349 0.10023 abs
+viewterm weirdness -7 1 blur=145
+viewterm weirdness -6 1 blur=145
+viewterm temperature -10 1e-9 blur=145
+view 0.48864 0.02581
+viewterm erosion -9 1 blur=102
+viewterm erosion -8 1 blur=102
+viewterm temperature -10 1e-9 blur=145
+view 0.00000 0.28012 slope
+viewterm erosion -9 1 blur=58
+viewterm erosion -8 1 blur=58
+view 0.00000 3.74946 curve
+viewterm erosion -9 1 blur=58
+viewterm erosion -8 1 blur=58
+viewterm erosion -6 1 blur=58
+lean 11:14:4:512:0:1

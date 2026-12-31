@@ -1,0 +1,29 @@
+# Mangrove swamp at (0, 0), default world type.
+# Phase windows and soft areas, fitted to 1,600 sampler worlds with a patch of 12.7M or more at the origin.
+# Test run, floods lowered to count more finds: 589 patches of 8.65M+ and 73 of 9.8M+ in 3600 s.
+target mangrove_swamp
+world sb
+region origin
+y 256
+seeds ap
+gate erosion -9 0.500 0.092
+gate temperature -10 0.500 0.292
+phasecost 15.867 erosion -9 0.5 7.012 temperature -10 0.5 1.146 weirdness -7 0.0 0.814 weirdness -6 0.0 0.685 continentalness -9 0.5 0.615 erosion -6 0.5 0.068 erosion -8 0.5 0.299
+areablur 176
+areagrid 251.3 356.1 <= -28.618
+areachannel erosion 0.8670 0.1037
+areachannel temperature 0.6260 0.1725
+areachannel weirdness 0.0223 0.0313 abs
+areachannel continentalness 0.3481 0.1496
+area erosion -9 <= -29.770 -32.042
+area temperature -10 <= -31.575 -32.948
+area continentalness -9 <= -32.776 -34.271
+area erosion -8 <= -33.196 -33.105
+area temperature -8 <= -33.670 -33.117
+area continentalness -8 <= -33.111 -33.277
+area continentalness -7 <= -33.107 -33.064
+area weirdness -7 <= -33.144 -33.011
+flood 64 conn8 lowpass=-8 near=2 9.535
+flood 8 conn8 near=2 10.79
+window 4021
+candidate 12

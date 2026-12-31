@@ -1,0 +1,12 @@
+# Old growth birch forest behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target old_growth_birch_forest
+world sb
+region origin
+y 256
+seeds ap
+cut weirdness -7 >= -0.1
+count 50 8 -5 32:1,64:5,96:8,128:10,160:13,192:22,224:27
+flood 4 conn8 1.912
+candidate 2.249
+window 1983

@@ -1,0 +1,67 @@
+# Cherry grove anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to the finds of a loose run.
+# Test run, floods lowered to count more finds: 569 patches of 1.76M+ and 34 of 2.0M+ in 662 s.
+target cherry_grove
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 -5.319 blur=180
+coarse continentalness -9 2.541 blur=180
+coarse weirdness -7 10.000 blur=180
+worthterm weirdness -7 58.64 blur=148
+worthterm humidity -8 -35.01 blur=177
+worthterm continentalness -8 13.84 blur=181
+worthterm humidity -7 -20.44 blur=214
+worthterm continentalness -7 11.41 blur=209
+worthterm continentalness -9 15.01 blur=183
+worthterm weirdness -6 59.37 blur=155
+worthterm erosion -9 -7.239 blur=202
+worthterm continentalness -6 25.12 blur=269
+trait humidity -8 -398.1 blur=188
+gate weirdness -7 0.5 0.139
+gate continentalness -9 0.500 0.2215
+gate humidity -8 0.5 0.319
+gate weirdness -6 0.500 0.36
+phasesum 0.5118 humidity -8 0.552 humidity -7 0.041 continentalness -9 0.389 continentalness -8 0.062 weirdness -7 1.000 weirdness -6 0.427
+worth 1 0 sub=2 keep=0.5
+seq 0.0045
+joint 0.3
+fine continentalness -9 7.230
+fine humidity -8 -10.000
+fine weirdness -7 7.758
+fine erosion -9 -4.384
+fine weirdness -6 4.640
+fine continentalness -8 5.427
+fine humidity -7 -5.515
+window 1500
+probe 16 6
+flood 16 conn8 0.9107
+flood 8 conn8 1.204
+flood 4 1.361
+candidate 1.645
+table 256 256 exact screens=128:128
+scan 0.0002 1000 1024
+sites 64 0 80000
+share 36 5 0.2 16 100000
+order 1
+view 0.45731 0.05268   # weirdness: 9.06 nats
+viewterm weirdness -7 1 blur=172
+viewterm weirdness -6 1 blur=172
+view -0.35613 0.05816   # humidity: 4.32 nats
+viewterm humidity -8 1 blur=190
+view 0.64835 0.10469   # continentalness: 3.74 nats
+viewterm continentalness -9 1 blur=190
+view -0.24197 0.05095   # erosion: 1.56 nats
+viewterm erosion -9 1 blur=104
+viewterm erosion -8 1 blur=104
+view 0.00518 0.05397   # temperature: 1.31 nats
+viewterm temperature -10 1 blur=144
+viewterm temperature -8 1 blur=144
+view 0.00000 0.42350 slope   # erosion: 1.08 nats
+viewterm erosion -9 1 blur=104
+viewterm erosion -8 1 blur=104
+view 0.00000 0.38062 slope   # temperature: 0.81 nats
+viewterm temperature -10 1 blur=144
+viewterm temperature -8 1 blur=144
+lean 17:17:6:512

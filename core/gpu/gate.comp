@@ -1,0 +1,43 @@
+#version 450
+// core/gpu/gate.comp: core/gate.hpp's phase gate on a GPU (Vulkan compute, 64-bit integers). Invocation i handles
+// indices BASE + i PER .. + PER - 1, numbered by SCHEME (0 ap, 1 splitmix, 2 direct); a seed passes when every layer's
+// y-phase is within its window in both stacks (the same 45-bit arithmetic as the CPU gate, so the same seeds pass).
+// Passing indices are appended to OUT (unsorted; the host sorts).
+#extension GL_ARB_gpu_shader_int64 : require
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) buffer Out { uint count; uint cap; uint64_t idx[]; } outb;
+struct Layer { uint64_t nlo, nhi, slo, shi, c45, h45; };
+layout(std430, binding = 1) readonly buffer Layers { Layer layer[]; } lay;
+layout(push_constant) uniform PC { uint64_t base; uint per; uint nlayers; uint scheme; uint pad; } pc;
+const uint64_t G = 0x9e3779b97f4a7c15ul, X = 0x6a09e667f3bcc909ul, A = 0xbf58476d1ce4e5b9ul, B = 0x94d049bb133111ebul;
+const uint64_t ONE = 1ul << 45, MASK = (1ul << 45) - 1ul;
+uint64_t rotl(uint64_t x, int k) { return (x << k) | (x >> (64 - k)); }
+uint64_t nl(inout uint64_t l, inout uint64_t h) { uint64_t a = l, b = h; uint64_t n = rotl(a + b, 17) + a; b ^= a; l = rotl(a, 49) ^ b ^ (b << 21); h = rotl(b, 28); return n; }
+uint64_t mixz(uint64_t z) { z = (z ^ (z >> 30)) * A; z = (z ^ (z >> 27)) * B; return z ^ (z >> 31); }
+bool within(uint64_t r, uint64_t c, uint64_t h) {
+    const uint64_t v = (r >> 11) & MASK; uint64_t d = v > c ? v - c : c - v; if (d > ONE / 2ul) d = ONE - d; return d <= h;
+}
+bool pass(uint64_t a, uint64_t b) {   // a, b: the seed's Random state (mix(seed ^ X), mix(seed ^ X + G))
+    const uint64_t wlo = nl(a, b), whi = nl(a, b);
+    for (uint i = 0u; i < pc.nlayers; i++) {
+        const Layer L = lay.layer[i];
+        uint64_t rl = wlo ^ L.nlo, rh = whi ^ L.nhi;
+        for (int side = 0; side < 2; side++) {
+            const uint64_t fa = nl(rl, rh), fb = nl(rl, rh); uint64_t ol = fa ^ L.slo, oh = fb ^ L.shi;
+            nl(ol, oh);
+            if (!within(nl(ol, oh), L.c45, L.h45)) return false;
+        }
+    }
+    return true;
+}
+void main() {
+    const uint64_t k0 = pc.base + uint64_t(gl_GlobalInvocationID.x) * uint64_t(pc.per);
+    uint64_t t = k0 * G, mnext = mixz(t);
+    for (uint i = 0u; i < pc.per; i++) {
+        const uint64_t k = k0 + uint64_t(i);
+        bool ok;
+        if (pc.scheme == 0u) { const uint64_t m = mnext; t += G; mnext = mixz(t); ok = pass(m, mnext); }   // seed (k G) ^ X
+        else { const uint64_t seed = pc.scheme == 1u ? mixz(k) : k; const uint64_t s = seed ^ X; ok = pass(mixz(s), mixz(s + G)); }
+        if (ok) { const uint slot = atomicAdd(outb.count, 1u); if (slot < outb.cap) outb.idx[slot] = k; }
+    }
+}

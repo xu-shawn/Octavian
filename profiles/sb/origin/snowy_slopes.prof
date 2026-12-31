@@ -1,0 +1,20 @@
+# Snowy slopes at (0, 0), default world type.
+# Phases and discs fitted to 1,265 sampler worlds with a patch of 6M or more at the origin; a cheap flood of the long octaves in front.
+# Test run, floods lowered to count more finds: 1,921 patches of 3.8M+, 364 of 4.3M+ and 23 of 5.0M+ in 3600 s.
+target snowy_slopes
+world sb
+region origin
+y 256
+seeds ap
+gate erosion -9 0.500 0.144
+gate humidity -8 0.500 0.247
+gate temperature -10 0.500 0.491
+phasecost 3.451 erosion -9 0.5 3.242 humidity -8 0.5 2.859 temperature -10 0.5 1.165 continentalness -9 0.5 0.833 erosion -8 0.5 0.260
+disc temperature -10 -0.5908 0.1192 311:g <= 6.065 z=1.28542
+disc erosion -9 -0.4460 0.1096 207:g <= 6.273 z=2.59405
+disc humidity -8,-7 -0.2924 0.0809 0:1,0:1,0:1,0:1,259:8 <= 7.714 z=1.71892
+flood 64 conn8 lowpass=-8 near=2 3.441
+flood 8 conn8 5.1
+flood 4 conn8 5.1
+window 2764
+candidate 5.64

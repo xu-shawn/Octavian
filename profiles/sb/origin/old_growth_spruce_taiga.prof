@@ -1,0 +1,21 @@
+# Old growth spruce taiga at (0, 0), default world type.
+# Phases and discs fitted to sampler worlds with a patch of 3.66M or more at the origin.
+# Test run, floods lowered to count more finds: 183 patches of 2.0M+ and 15 of 2.34M+ in 883 s.
+target old_growth_spruce_taiga
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.103
+gate weirdness -7 0.500 0.276
+phasecost 4.992 humidity -8 0.5 7.993 weirdness -7 0.5 2.574 humidity -7 0.5 0.998 continentalness -9 0.5 1.024 weirdness -6 0.5 0.866 erosion -9 0.0 0.147
+disc humidity -8 0.4543 0.1526 0:1 <= 5.469 z=1
+disc temperature -10 -0.2991 0.1194 0:1 <= 5.847
+disc humidity -8,-7 0.3223 0.0734 135:8,270:8 <= 7.709
+disc temperature -10,-8 -0.3088 0.1057 202:8 <= 9.008 var=0.0736
+disc continentalness -9,-8 0.2534 0.1582 135:8,270:8 <= 8.802 z=2.26466
+disc weirdness -7,-6 -0.4892 0.2575 0:1 <= 9.796 z=1.95404
+flood 16 conn8 0.777
+flood 8 conn8 2.2
+candidate 2.588
+window 2158

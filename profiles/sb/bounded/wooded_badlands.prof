@@ -1,0 +1,65 @@
+# Wooded badlands anywhere inside the world border, default world type.
+# Worlds by the worth of seven octaves, each with its own blur.
+# Test run, floods lowered to count more finds: 615 patches of 16.6M+ and 133 of 17.7M+ in 662 s.
+target wooded_badlands
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 2.548 blur=337
+coarse humidity -8 10.000 blur=337
+coarse continentalness -9 3.705 blur=337
+gate humidity -8 0.500 0.1265
+gate temperature -10 0.500 0.1265
+gate erosion -9 0.500 0.253
+gate continentalness -9 0.500 0.2631
+worthterm temperature -10 27.38 blur=662
+worthterm continentalness -9 29.62 blur=502
+worthterm erosion -9 -36.16 blur=533
+worthterm humidity -8 97.67 blur=498
+worthterm continentalness -8 32.59 blur=540
+worthterm humidity -7 103.5 blur=535
+worthterm erosion -8 -30.6 blur=556
+worth 1 -1e30 sub=2
+seq 0.0173
+joint 0.03
+fine temperature -10 10.000
+fine humidity -8 9.047
+fine erosion -9 -5.322
+fine continentalness -9 5.287
+fine humidity -7 5.329
+fine temperature -8 4.343
+fine erosion -6 -5.452
+sites 64 0 80000
+window 2743
+probe 16 6
+flood 32 conn8 13.02
+flood 16 conn8 12.86
+flood 8 conn8 14.17
+flood 4 14.37
+candidate 15.81
+table 512 512 exact screens=256:256
+scan 0.0004 1000 1024
+share 96 5 0.1 32 100000
+order 1
+soft -7 135 9 0.18
+view 0.83470 0.10297   # temperature: 0.605 +- 0.088 under patches, +- 0.167 over the world; 6.83 nats
+viewterm temperature -10 1 blur=652
+view 0.34346 0.05239   # humidity: 0.210 +- 0.041 under patches, +- 0.066 over the world; 5.26 nats
+viewterm humidity -8 1 blur=261
+view -0.43308 0.08501   # erosion: -0.232 +- 0.062 under patches, +- 0.091 over the world; 3.34 nats
+viewterm erosion -9 1 blur=457
+view 0.40340 0.08150   # continentalness: 0.232 +- 0.062 under patches, +- 0.095 over the world; 3.13 nats
+viewterm continentalness -9 1 blur=457
+view -0.16181 0.08404   # humidity: -0.030 +- 0.036 under patches, +- 0.040 over the world; 0.28 nats
+viewterm humidity -8 1 blur=163
+viewterm humidity -8 -1.3929 blur=261
+view 0.00000 0.43711 slope   # temperature: 0.000 +- 0.371 under patches, +- 0.700 over the world; 0.55 nats
+viewterm temperature -10 1 blur=163
+viewterm temperature -8 1 blur=163
+view 0.06938 0.05516   # temperature: 0.024 +- 0.033 under patches, +- 0.040 over the world; 0.21 nats
+viewterm temperature -10 1 blur=979
+viewterm temperature -10 -0.65323 blur=652
+view 0.00000 0.33964 slope   # humidity: 0.000 +- 0.257 under patches, +- 0.394 over the world; 0.28 nats
+viewterm humidity -8 1 blur=163
+lean 18:19:6:512

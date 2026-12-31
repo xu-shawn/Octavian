@@ -1,0 +1,18 @@
+# Front for old growth spruce and pine taiga at (0, 0): spruce taiga's own lines without its signed weirdness disc. It chooses the seeds for all of them
+# in one search.
+# In one family with the jungle front and four more profiles (family=1) about twice as fast as the eight one by one.
+# Its flood, candidate and window lines are not used. Needs a CUDA card. From the top folder:
+#   D=profiles/sb/fronts/spruce; bin/origin $D/front.prof:$D/old_growth_spruce_taiga.prof:$D/old_growth_pine_taiga.prof START 0 DIR THREADS
+target old_growth_spruce_taiga
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.103
+gate weirdness -7 0.500 0.276
+phasecost 4.992 humidity -8 0.5 7.993 weirdness -7 0.5 2.574 humidity -7 0.5 0.998 continentalness -9 0.5 1.024 weirdness -6 0.5 0.866 erosion -9 0.0 0.147
+disc humidity -8 0.4543 0.1526 0:1 <= 5.469 z=1
+disc temperature -10 -0.2991 0.1194 0:1 <= 5.847
+disc humidity -8,-7 0.3223 0.0734 135:8,270:8 <= 7.709
+disc temperature -10,-8 -0.3088 0.1057 202:8 <= 9.008 var=0.0736
+disc continentalness -9,-8 0.2534 0.1582 135:8,270:8 <= 8.802 z=2.26466

@@ -1,0 +1,23 @@
+# The layout of the C++ and CUDA sources. Comments are not reflowed: long ones stand above the line they belong to.
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++20
+IndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 130
+SortIncludes: Never
+SortUsingDeclarations: Never
+ReflowComments: false
+AllowShortFunctionsOnASingleLine: All
+AllowShortBlocksOnASingleLine: Always
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortLambdasOnASingleLine: All
+NamespaceIndentation: None
+FixNamespaceComments: false
+IndentPPDirectives: None
+CommentPragmas: '.*'
+DerivePointerAlignment: false
+PointerAlignment: Right
+BreakStringLiterals: false

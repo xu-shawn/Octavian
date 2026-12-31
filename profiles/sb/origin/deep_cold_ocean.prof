@@ -1,0 +1,19 @@
+# Deep cold ocean at (0, 0), default world type.
+# Phases of continentalness, then its soft area at 3 x 3 centres, fitted to worlds with a patch of 28M or more at the origin.
+# Test run, floods lowered to count more finds: 289 patches of 15.6M+ and 28 of 17.9M+ in 900 s.
+target deep_cold_ocean
+world sb
+region origin
+y 256
+seeds ap
+gate continentalness -9 .5 0.0852
+phasecost 999 continentalness -9 .5 3.429 continentalness -8 .5 0.310 temperature -10 .5 0.210
+areagrid 672 955 <= -6.592
+areablur 450
+areachannel continentalness -0.4268 0.0887
+areachannel temperature -0.3333 0.1377
+area continentalness -9 <= -7.771 -9.665
+area temperature -10 <= -9.097 -10.997
+flood 16 conn8 18
+candidate 21.5
+window 5971

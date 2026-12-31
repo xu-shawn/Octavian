@@ -1,0 +1,35 @@
+# Frozen river anywhere inside the world border, default world type.
+# Wide phase windows and the joint worth; 150 places a world by the soft area; floods along the river's contour lines.
+# Test run, floods lowered to count more finds: 341 patches of 5.0M+ and 33 of 5.6M+ in 660 s.
+target frozen_river
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 5.000 blur=600
+coarse temperature -10 -3.112 blur=600
+coarse erosion -9 2.370 blur=600
+table 256 256 exact
+worth 9 0 sub=2
+scan 0.01 300 1024
+fine continentalness -9 5.000
+fine temperature -10 -3.112
+fine erosion -9 2.370
+fine continentalness -8 4.526
+fine continentalness -7 2.761
+sites 64 0 80000
+probe 2 24
+candidate 4.9
+trait weirdness -7 -750 blur=0
+trait weirdness -6 -750 blur=0
+soft -7 230 5
+window 3600
+gate temperature -10 0.5 0.351
+gate continentalness -9 0.5 0.239
+gate weirdness -7 0 0.084
+gate weirdness -6 0 0.126
+seq 0.0093
+joint 0.02
+share 128 4 0.05 150 150
+flood 16 contour=64 near=4 5.0
+flood 8 conn8 lowpass=-5 contour 4.3

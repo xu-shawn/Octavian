@@ -1,0 +1,22 @@
+# River at (0, 0), default world type.
+# Phases and five discs fitted to 952 real patches, each weighed by the seeds that could have found it; one flood along the river's contour lines, then
+# the exact count.
+# Test run, floods lowered to count more finds: 155 patches of 4.5M+ and 23 of 5.1M+ in 897 s.
+target river
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.000 0.106
+gate continentalness -9 0.500 0.227
+gate weirdness -6 0.000 0.271
+gate weirdness -5 0.500 0.252
+phasecost 1.986 weirdness -7 0.0 3.344 continentalness -9 0.5 2.827 weirdness -6 0.0 0.957 weirdness -5 0.5 0.571 erosion -9 0.0 0.525
+disc continentalness -9 0.1803 0.0769 480:g <= 2.087 z=2.5
+disc weirdness -7,-6 0.0427 0.1362 0:1 abs <= 3.478 z=1.81473
+disc weirdness -7,-6,-5 0.0219 0.0190 0:1 abs <= 4.151
+disc continentalness -9 0.0730 0.0468 1080:g <= 3.278 z=0.14948
+disc continentalness -9 0.3265 0.2839 0:1 <= 3.199 z=1.04245
+candidate 4.6
+window 2400
+flood 16 contour=64 near=1 4.3

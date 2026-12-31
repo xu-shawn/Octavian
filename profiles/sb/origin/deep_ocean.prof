@@ -1,0 +1,27 @@
+# Deep ocean at (0, 0), default world type.
+# One phase window and soft areas, fitted to 1,800 sampler worlds with a patch of 29M or more at the origin; floods for 26M.
+# Test run, floods lowered to count more finds: 326 patches of 20.9M+ and 43 of 23.6M+ in 3600 s.
+target deep_ocean
+world sb
+region origin
+y 256
+seeds ap
+gate continentalness -9 0.500 0.085
+phasecost 11.580 continentalness -9 0.5 8.023 temperature -10 0.0 0.224 continentalness -8 0.5 0.446
+areablur 532
+areagrid 759.6 1076.3 <= -10.320
+areachannel continentalness -0.4858 0.0737
+areachannel temperature 0.0705 0.1154
+areachannel erosion -0.0019 0.2268
+area continentalness -9 <= -11.695 -14.492
+area temperature -10 <= -10.790 -15.016
+area erosion -9 <= -10.885 -10.824
+area continentalness -8 <= -15.018 -11.134
+area erosion -8 <= -11.132 -11.131
+area temperature -8 <= -11.133 -11.130
+area continentalness -7 <= -11.197 -14.381
+flood 128 conn8 lowpass=-8 near=2 7.995
+flood 16 conn8 near=2 13.58
+flood 8 conn8 near=2 24.65
+window 6076
+candidate 26

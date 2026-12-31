@@ -1,0 +1,49 @@
+# Cold ocean anywhere inside the world border, default world type.
+# A soft bar, then looks at 60 sites and floods at 40.
+# Test run, floods lowered to count more finds: 121 patches of 24.8M+ and 30 of 26.4M+ in 665 s.
+target cold_ocean
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -3.07 blur=800
+coarse continentalness -9 -10 blur=800
+coarse continentalness -8 -7 blur=800
+table 512 512 exact
+gate temperature -10 0.5 0.1296
+gate continentalness -9 0.5 0.054
+gate continentalness -7 0 0.27
+trait temperature -10 212.7 blur=760
+trait continentalness -9 1728 blur=760
+seq 0.0006
+scan 0.02 2000 1024
+fine temperature -10 -3.07
+fine continentalness -9 -10
+fine continentalness -8 -7
+fine continentalness -7 -4
+window 3400
+sites 64 0 80000
+view -0.26648 0.04674
+viewterm continentalness -9 1 blur=760
+view -0.24153 0.05095
+viewterm temperature -10 1 blur=1064
+view -0.27913 0.04010
+viewterm temperature -10 1 blur=304
+viewterm temperature -10 -0.093078 blur=1064
+view -0.20061 0.06165
+viewterm continentalness -9 1 blur=304
+viewterm continentalness -9 -0.40089 blur=760
+view 0.00000 0.09233 slope
+viewterm temperature -10 1 blur=304
+view 0.00000 0.21163 curve
+viewterm temperature -10 1 blur=304
+view 0.00000 0.16036 slope
+viewterm continentalness -9 1 blur=304
+probe 16 6
+flood 16 conn8 20.84
+flood 8 conn8 15.85
+flood 4 18.46
+candidate 22
+share 112 5 0.05 40 60
+soft -8 228 7 0.15 2000 -9 3 2
+soft3 -7 114 13 0.17

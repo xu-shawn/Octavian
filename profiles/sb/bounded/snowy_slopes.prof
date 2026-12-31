@@ -1,0 +1,68 @@
+# Snowy slopes anywhere inside the world border, default world type.
+# Worlds by the joint worth of all their worth terms.
+# Test run, floods lowered to count more finds: 252 patches of 8.4M+ and 11 of 9.5M+ in 660 s.
+target snowy_slopes
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -2.250 blur=371
+coarse humidity -8 -10.000 blur=371
+coarse erosion -9 -5.948 blur=371
+gate erosion -9 0.500 0.1246
+gate humidity -8 0.500 0.1496
+gate temperature -10 0.500 0.1994
+gate continentalness -9 0.500 0.2991
+worthterm temperature -10 -14.356 blur=405
+worthterm continentalness -9 19.759 blur=405
+worthterm erosion -9 -39.758 blur=405
+worthterm temperature -8 -14.356 blur=405
+worthterm humidity -8 -67.78 blur=405
+worthterm continentalness -8 19.759 blur=405
+worthterm erosion -8 -39.758 blur=405
+worth 1 -1e30 sub=2
+seq 0.03
+joint 0.02
+fine temperature -10 -10
+fine temperature -8 -6.3
+fine humidity -8 -8.9
+fine humidity -7 -6
+fine erosion -9 -11.9
+fine erosion -8 -7.5
+fine continentalness -9 5.1
+fine continentalness -8 3.2
+fine continentalness -7 1.9
+window 1500
+probe 16 6
+flood 32 conn8 6.564
+flood 16 conn8 7.265
+flood 8 conn8 7.53
+flood 4 7.467
+candidate 8.214
+table 512 512 exact screens=256:256
+sites 64 0 80000
+share 72 5 0.3 32 100000
+order 1
+scan 0.0004 1000 1024
+view -0.59489 0.07993   # erosion: -0.357 +- 0.062 under patches, +- 0.098 over the world; 6.80 nats
+viewterm erosion -9 1 blur=434
+view -0.28419 0.04488   # humidity: -0.174 +- 0.035 under patches, +- 0.056 over the world; 4.92 nats
+viewterm humidity -8 1 blur=304
+view -0.82542 0.12412   # temperature: -0.632 +- 0.109 under patches, +- 0.224 over the world; 4.31 nats
+viewterm temperature -10 1 blur=434
+view 0.63123 0.13257   # continentalness: 0.220 +- 0.078 under patches, +- 0.097 over the world; 2.61 nats
+viewterm continentalness -9 1 blur=434
+view 0.00000 0.50352 slope   # erosion: 0.000 +- 0.449 under patches, +- 0.994 over the world; 0.79 nats
+viewterm erosion -9 1 blur=109
+viewterm erosion -8 1 blur=109
+view 0.00000 0.53566 slope   # humidity: 0.000 +- 0.436 under patches, +- 0.752 over the world; 0.43 nats
+viewterm humidity -8 1 blur=109
+viewterm humidity -7 1 blur=109
+view -0.16548 0.10592   # temperature: -0.030 +- 0.045 under patches, +- 0.050 over the world; 0.19 nats
+viewterm temperature -10 1 blur=651
+viewterm temperature -10 -0.69363 blur=434
+view -0.03067 0.20291   # erosion: -0.017 +- 0.153 under patches, +- 0.232 over the world; 0.13 nats
+viewterm erosion -9 1 blur=65
+viewterm erosion -8 1 blur=65
+viewterm erosion -9 -1.768 blur=434
+lean 19:22:6:512

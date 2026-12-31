@@ -1,0 +1,3 @@
+[submodule "MC-Measure"]
+	path = MC-Measure
+	url = https://github.com/xu-shawn/MC-Measure.git

@@ -1,0 +1,55 @@
+# Taiga anywhere inside the world border, default world type.
+# A phase sum fitted to 1,800 patches; views fitted to the 300 largest patches of earlier runs.
+# Test run, floods lowered to count more finds: 734 patches of 10.6M+ and 48 of 12.1M+ in 670 s.
+target taiga
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -1.296 blur=436
+coarse humidity -8 10.000 blur=436
+coarse continentalness -9 2.332 blur=436
+table 256 256 exact
+gate humidity -8 0.5 0.12
+gate continentalness -9 0.5 0.43
+gate temperature -10 0.5 0.37
+phasesum 0.265 humidity -8 1 temperature -10 0.33 continentalness -9 0.18 temperature -8 0.16
+worthterm temperature -10 -9.3224 blur=472
+worthterm continentalness -9 13.715 blur=472
+worthterm temperature -8 -9.3224 blur=472
+worthterm humidity -8 93.728 blur=472
+worthterm continentalness -8 13.715 blur=472
+worth 1 0 sub=2 keep=0.447
+seq 0.0116 0.0186
+fine humidity -8 10.000
+fine temperature -10 -5.699
+fine continentalness -9 5.523
+fine erosion -9 1.685
+fine humidity -7 4.053
+fine continentalness -8 2.033
+sites 64 0 80000
+scan 0.002 1000 1024
+view 0.44299 0.04798
+viewterm humidity -8 1 blur=286
+view -0.68820 0.12562
+viewterm temperature -10 1 blur=520
+view 0.31435 0.08454
+viewterm continentalness -9 1 blur=520
+view 0.20100 0.12292
+viewterm erosion -9 1 blur=208
+viewterm erosion -8 1 blur=208
+view -0.04078 0.03166
+viewterm humidity -8 1 blur=208
+viewterm humidity -8 -1.2499 blur=286
+view 0.00000 0.21680 slope
+viewterm humidity -8 1 blur=208
+lean 9:12:0:512
+window 1932
+share 114 5 0.1 32 1000
+soft -7 155 7 0.15
+probe 16 6
+flood 32 conn8 6.688
+flood 16 conn8 7.899
+flood 8 conn8 8.286
+flood 4 9.396
+candidate 10.34

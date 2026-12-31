@@ -1,0 +1,66 @@
+# Badlands anywhere inside the world border, default world type.
+# Worlds by the joint worth of six octaves, each with its own blur, and four half variances, fitted to the finds of a loose run.
+# Test run, floods lowered to count more finds: 402 patches of 21.2M+ and 25 of 24M+ in 665 s.
+target badlands
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 7.626 blur=618
+coarse continentalness -9 9.240 blur=618
+coarse erosion -9 -10.000 blur=618
+gate temperature -10 0.5 .11
+gate continentalness -9 0.5 .2782
+gate erosion -9 0.5 .33
+gate humidity -8 0 .4
+phasesum 0.1600 temperature -10 1 continentalness -9 .48 erosion -9 .51 humidity -8 -.15
+worthterm temperature -10 27.02 blur=788
+worthterm continentalness -9 37.32 blur=647
+worthterm erosion -9 -36.92 blur=656
+worthterm humidity -8 -53.51 blur=661
+worthterm continentalness -8 36.61 blur=749
+worthterm erosion -8 -38.61 blur=826
+trait humidity -8 -1310 blur=256
+trait humidity -7 -647.9 blur=128
+trait continentalness -7 -255.9 blur=128
+trait weirdness -7 61.36 blur=128
+worth 1 0 sub=2 keep=0.0433
+seq 0.06
+joint 0.007 side=1
+fine temperature -10 10.000
+fine continentalness -9 4.938
+fine erosion -9 -5.235
+fine humidity -8 -3.096
+fine weirdness -7 -2.285
+window 2933
+probe 16 6
+soft -7 149 9 .16
+flood 32 conn8 12
+flood 16 conn8 19.23
+flood 8 conn8 19.93
+flood 4 20.48
+candidate 22.53
+table 1024 1024 exact screens=512:512
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 150 5 0.1 32 100000
+order 1
+view 0.89334 0.10637   # temperature: 0.585 +- 0.086 under patches, +- 0.146 over the world; 8.18 nats
+viewterm temperature -10 1 blur=745
+view 0.47903 0.08214   # continentalness: 0.249 +- 0.059 under patches, +- 0.086 over the world; 4.35 nats
+viewterm continentalness -9 1 blur=522
+view -0.56940 0.09885   # erosion: -0.233 +- 0.063 under patches, +- 0.082 over the world; 4.06 nats
+viewterm erosion -9 1 blur=522
+view 0.06715 0.04472   # temperature: 0.027 +- 0.028 under patches, +- 0.037 over the world; 0.33 nats
+viewterm temperature -10 1 blur=1118
+viewterm temperature -10 -0.64317 blur=745
+view 0.00000 0.39770 slope   # temperature: 0.000 +- 0.340 under patches, +- 0.659 over the world; 0.59 nats
+viewterm temperature -10 1 blur=186
+viewterm temperature -8 1 blur=186
+view 0.00000 0.52703 slope   # erosion: 0.000 +- 0.391 under patches, +- 0.584 over the world; 0.25 nats
+viewterm erosion -9 1 blur=186
+viewterm erosion -8 1 blur=186
+view 0.00000 0.31414 slope   # continentalness: 0.000 +- 0.220 under patches, +- 0.309 over the world; 0.18 nats
+viewterm continentalness -9 1 blur=298
+viewterm continentalness -8 1 blur=298
+lean 18:19:6:512

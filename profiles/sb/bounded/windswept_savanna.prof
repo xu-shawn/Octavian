@@ -1,0 +1,64 @@
+# Windswept savanna anywhere inside the world border, default world type.
+# Views fitted to 409 real patches of 0.75M or more; none for temperature, whose tables would be four times as large.
+# Test run, floods lowered to count more finds: 315 patches of 0.74M+ and 25 of 0.85M+ in 660 s.
+target windswept_savanna
+world sb
+region bounded
+y 256
+seeds ap
+coarse erosion -8 -5.783 blur=38
+coarse humidity -8 -1.998 blur=105
+coarse erosion -9 6.588 blur=105
+coarse erosion -8 9.060 blur=105
+coarse weirdness -7 10.000 blur=105
+gate erosion -8 0.5 0.222
+gate weirdness -7 0.5 0.131
+gate erosion -9 0.5 0.2
+trait temperature -8 311 blur=125
+trait humidity -8 45.5 blur=125
+trait erosion -9 91.6 blur=125
+trait erosion -8 505 blur=125
+trait weirdness -7 1004 blur=125
+seq 1e-4
+fine erosion -9 10.000
+fine weirdness -7 7.706
+fine temperature -10 3.336
+fine weirdness -6 3.373
+fine erosion -8 5.119
+window 1500
+sites 64 0 80000
+probe 16 6
+flood 8 conn8 0.42
+flood 4 0.54
+candidate 0.5594
+soft -6 50 5 0 1000 -7 3 2
+table 256 128 exact
+scan 0.01 2000 1024
+share 20 5 0.05 100 130
+view 0.48084 0.05402
+viewterm erosion -9 1 blur=124
+viewterm erosion -8 1 blur=124
+view 0.44145 0.07472
+viewterm weirdness -7 1 blur=124
+viewterm weirdness -6 1 blur=124
+view -0.07416 0.06613
+viewterm continentalness -9 1 blur=124
+viewterm continentalness -8 1 blur=124
+viewterm continentalness -7 1 blur=124
+view -0.23055 0.13296
+viewterm humidity -8 1 blur=124
+viewterm humidity -7 1 blur=124
+view -0.05710 0.03319
+viewterm erosion -9 1 blur=76
+viewterm erosion -8 1 blur=76
+viewterm erosion -6 1 blur=76
+viewterm erosion -9 -1.157 blur=124
+viewterm erosion -8 -1.157 blur=124
+view 0.00000 0.56093 slope
+viewterm continentalness -9 1 blur=76
+viewterm continentalness -8 1 blur=76
+viewterm continentalness -7 1 blur=76
+view 0.00000 0.32717 slope
+viewterm erosion -9 1 blur=76
+viewterm erosion -8 1 blur=76
+viewterm erosion -6 1 blur=76

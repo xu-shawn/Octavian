@@ -1,0 +1,22 @@
+# Deep frozen ocean at (0, 0), default world type.
+# Phases and discs fitted to 1,800 sampler worlds with a patch of 29M or more at the origin.
+# Test run, floods lowered to count more finds: 854 patches of 19M+ and 122 of 21.5M+ in 3600 s.
+target deep_frozen_ocean
+world sb
+region origin
+y 256
+seeds ap
+gate continentalness -9 0.500 0.119
+gate temperature -10 0.500 0.216
+gate temperature -8 0.500 0.483
+phasecost 2.450 continentalness -9 0.5 5.950 temperature -10 0.5 3.445 temperature -8 0.5 0.177 continentalness -8 0.5 0.502
+disc temperature -10 -0.7070 0.1675 304:g <= 4.135 z=1.62139
+disc continentalness -9 -0.4342 0.1170 304:g <= 4.721
+disc continentalness -9,-8,-7 -0.6873 0.1933 0:1 <= 5.519
+disc continentalness -9,-8 -0.3001 0.1334 380:8,760:8 <= 7.267 z=2.26466
+disc temperature -10 -0.5009 0.1453 0:1,0:1,0:1,0:1,570:8,1139:8 <= 6.592 z=2.18575
+flood 128 conn8 lowpass=-8 near=2 11.67
+flood 16 conn8 near=2 22.22
+flood 8 conn8 near=2 24.65
+window 6076
+candidate 26.25

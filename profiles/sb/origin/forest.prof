@@ -1,0 +1,25 @@
+# Forest at (0, 0), default world type.
+# Phases and discs fitted to 12,226 real patches of 15M or more at the origin, each weighed by the seeds that could have found it.
+# Test run, floods lowered to count more finds: 56 patches of 24.2M+ and 17 of 25.8M+ in 905 s.
+# Near a large forest a lattice's estimate is close to random, so the first floods' bars are low.
+target forest
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0 0.089
+gate continentalness -9 0.5 0.220
+gate erosion -9 0 0.264
+phasecost 3.023 temperature -10 0 0.413 humidity -8 0 4.719 humidity -7 0 0.445 continentalness -9 0.5 0.947 continentalness -7 0 0.221 erosion -9 0 0.688 erosion -8 0 0.181 weirdness -7 0 0.243 weirdness -6 0 0.381 weirdness -5 0 0.336
+disc continentalness -9 0.4668 0.1748 193:8,579:8 <= 4.802
+disc humidity -8,-7 0.0021 0.0689 0:1 <= 5.425
+disc continentalness -9 1.4683 0.5601 1158:8 <= 8.379
+disc temperature -10 -0.1100 0.1939 0:1 <= 8.589
+disc continentalness -9 0.6917 0.3440 772:8 <= 9.804
+count 154 8 -5 32:3,64:6,96:14
+flood 24 conn8 lowpass=-5 near=2 6.391
+flood 16 conn8 12
+flood 8 conn8 18
+flood 4 21
+candidate 28
+window 6180

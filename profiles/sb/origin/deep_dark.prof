@@ -1,0 +1,26 @@
+# Deep dark at (0, 0), default world type.
+# Soft areas of both of its climates, fitted to patches of a run with every window open; the floods are set for patches of 70M.
+# Test run, floods lowered to count more finds: 70 patches of 48.7M+ and 23 of 52.2M+ in 692 s.
+# The cheap flood at step 64 in front makes it 1.15 times as fast and loses about one patch in a hundred.
+target deep_dark
+world sb
+region origin
+y -64
+seeds ap
+gate erosion -9 0.500 0.0967
+gate continentalness -9 0.500 0.2184
+areagrid 1020 1448 <= -1.3892
+areablur 500
+areachannel erosion -0.40148 0.13418
+areachannel continentalness 0.76344 0.27067
+area erosion -9 <= -1.6375 -2.5452
+area continentalness -9 <= -2.9706 -3.1295
+area erosion -8 <= -3.6470 -3.6606
+area continentalness -8 <= -3.6415 -3.7645
+flood 64 conn8 lowpass=-6 near=2 28
+flood 32 conn8 45
+flood 16 conn8 65
+flood 8 conn8 65
+flood 4 conn8 66
+candidate 67
+window 9080

@@ -1,0 +1,23 @@
+# Deep lukewarm ocean at (0, 0), default world type.
+# Phases, then the soft area of continentalness and temperature at 3 x 3 centres, fitted to 1,016 real patches of 22M or more moved to the origin and to
+# sampler worlds of 24M.
+# Test run, floods lowered to count more finds: 123 patches of 17.7M+ and 35 of 18.9M+ in 895 s.
+target deep_lukewarm_ocean
+world sb
+region origin
+y 256
+seeds ap
+gate continentalness -9 .5 0.0790
+phasesum 0.2020 continentalness -9 1 temperature -10 0.2511
+phasecost 999 continentalness -9 .5 1.777 continentalness -8 .5 0.275 temperature -10 .5 0.427
+areagrid 448 637 <= -10.479
+areablur 450
+areachannel continentalness -0.4739 0.0878
+areachannel temperature 0.4783 0.1370
+area continentalness -9 <= -11.624 -14.592
+area temperature -10 <= -12.696 -14.097
+flood 64 conn8 8
+flood 16 conn8 15
+flood 8 conn8 19
+candidate 21.3
+window 6302

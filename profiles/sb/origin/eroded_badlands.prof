@@ -1,0 +1,22 @@
+# Eroded badlands at (0, 0), default world type.
+# Phases and discs fitted to sampler worlds with a patch of 5.2M or more at the origin and to 1,836 real patches of 2.6M or more.
+# Test run, floods lowered to count more finds: 156 patches of 3.35M+ and 17 of 3.9M+ in 1100 s.
+target eroded_badlands
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.1808
+gate erosion -9 0.500 0.3720
+gate temperature -10 0.500 0.3536
+gate weirdness -7 0.500 0.4070
+phasecost 4.4805 humidity -8 0.5 2.3832 erosion -9 0.5 1.6447 temperature -10 0.5 1.7671 weirdness -7 0.5 1.0592 continentalness -9 0.5 1.4073 temperature -8 0.5 0.1045
+disc temperature -10 0.9145 0.1965 0:1,350:8 <= 6.0010 z=1.7
+disc humidity -8 -0.3073 0.1379 0:4,350:8 <= 6.7661 z=1.75
+disc erosion -9 -0.3239 0.1334 175:8,350:8 <= 10.1456 z=1
+disc continentalness -9 0.2613 0.1683 263:8 <= 8.3928 z=1.88
+disc humidity -8 -0.1942 0.0913 0:2,263:8 <= 9.7271 z=1.51
+flood 16 conn8 3.3
+flood 8 conn8 4.5
+candidate 4.9
+window 2803

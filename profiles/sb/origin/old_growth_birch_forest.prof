@@ -1,0 +1,21 @@
+# Old growth birch forest at (0, 0), default world type.
+# Phases and discs fitted to sampler worlds with a patch of 3.09M or more at the origin.
+# Test run, floods lowered to count more finds: 141 patches of 1.67M+ and 48 of 1.78M+ in 960 s.
+target old_growth_birch_forest
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.102
+gate humidity -8 0.500 0.261
+phasecost 2.522 weirdness -5 0 0.381 continentalness -9 0.5 0.615 humidity -7 0.5 0.331 humidity -8 0.5 2.506
+disc temperature -10 0.0125 0.0733 0:1 <= 3.725 z=2.5
+disc humidity -8,-7 0.2087 0.0278 0:1 <= 22.665 z=1.5
+disc temperature -10 0 1000 186:8 <= 15.198 var=0.0333
+disc weirdness -7 0.2421 0.0465 62:8,186:8 <= 23.298 z=1.5
+disc continentalness -9 0.8279 0.2065 124:8 <= 25.744 z=1
+disc humidity -8 0.1215 0.0466 248:8 <= 26.211 z=0.5
+count 50 8 -5 32:1,64:5,96:8,128:10,160:13,192:22,224:27
+flood 4 conn8 1.912
+candidate 2.249
+window 1983

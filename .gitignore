@@ -1,0 +1,8 @@
+bin/
+build/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+measure_results.txt
+smp/

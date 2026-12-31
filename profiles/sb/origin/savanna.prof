@@ -1,0 +1,23 @@
+# Savanna at (0, 0), default world type.
+# Phases and three climates blurred at 3 x 3 centres, fitted to 24 sampler runs with patches of 21M or more at the origin.
+# Test run, floods lowered to count more finds: 341 patches of 12.5M+ and 38 of 14.2M+ in 890 s.
+target savanna
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.500 0.1979
+gate humidity -8 0.500 0.1227
+gate continentalness -9 0.500 0.4346
+areagrid 540 768 <= -6.1910
+areablur 500
+areachannel temperature 0.31646 0.09202
+areachannel humidity -0.16077 0.04907
+areachannel continentalness 0.20925 0.09080
+area temperature -10 <= -4.7961 -6.2628
+area humidity -8 <= -7.0241 -8.1844
+area continentalness -9 <= -8.6850 -8.8798
+flood 128 conn8 lowpass=-8 near=2 4.383
+flood 16 conn8 13.91
+candidate 16.37
+window 5411

@@ -1,0 +1,22 @@
+# Dappled forest at (0, 0), default world type.
+# Phases and discs fitted to 30 sampler runs with patches of 3.06M or more at the origin.
+# Test run, floods lowered to count more finds: 33 patches of 1.8M+ and 10 of 1.94M+ in 880 s.
+target dappled_forest
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.108
+gate weirdness -7 0.500 0.276
+phasecost 3.602 humidity -8 0.5 6.858 weirdness -7 0.5 2.310 humidity -7 0.5 0.860 continentalness -9 0.5 0.387 weirdness -6 0.5 0.607
+disc humidity -8 -0.3334 0.0755 0:3,247:8 <= 4.639
+disc temperature -10 -0.2954 0.1247 0:1 <= 4.825 z=2.88
+disc temperature -10,-8 -0.2896 0.0871 185:8 <= 7.907 var=0.0733
+disc humidity -8,-7 -0.4310 0.0893 62:8,185:8 <= 8.417 z=1.96
+disc continentalness -9 0.2081 0.1515 123:8,247:8 <= 9.243 z=1.84
+disc weirdness -7 0.1289 0.0823 62:8,185:8 <= 9.086 z=3
+count 44 8 -5 32:1,64:5,96:8,128:11,160:15
+flood 8 conn8 lowpass=-5 near=2 0.8771
+flood 4 conn8 2.04
+candidate 2.378
+window 1974

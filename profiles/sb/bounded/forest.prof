@@ -1,0 +1,33 @@
+# Forest anywhere inside the world border, default world type.
+# Here the choice of places counts most: a wide scan and soft area, 48 floods a world in the soft area's order, the first one cheap. Phase cost fitted
+# to 5,000 real patches of 28M or more.
+# Test run, floods lowered to count more finds: 96 patches of 36.4M+ and 13 of 41.6M+ in 720 s.
+target forest
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 10.000 blur=1000
+coarse continentalness -8 5.686 blur=1000
+table 512 512 exact
+gate humidity -8 0 0.1
+gate continentalness -9 0.5 0.2
+gate erosion -9 0 0.3
+phasecost 1.75 humidity -8 0 2.5 continentalness -9 0.5 6.6 erosion -9 0 2.3 temperature -10 0 0.97 humidity -7 0 0.46 weirdness -7 0 0.16 erosion -8 0 0.12 weirdness -6 0 0.12 weirdness -5 0 0.12
+worthterm continentalness -9 124.25 blur=851
+worth 1 0 sub=2 keep=0.994
+seq 0.0808 0.23
+scan 0.0025 1000 1024
+fine continentalness -9 10.000
+fine temperature -10 -2.191
+fine continentalness -8 3.468
+sites 64 0 80000
+window 3463
+share 132 5 0.05 48 128
+soft -8 300 5 0 1000 -9 3
+softlast -8 160 6 10
+flood 20 conn8 lowpass=-6 near=2 14
+flood 16 conn8 near=2 16
+flood 8 conn8 24
+flood 4 26
+candidate 28.33

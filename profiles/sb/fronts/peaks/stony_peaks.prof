@@ -1,0 +1,15 @@
+# Stony peaks behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target stony_peaks
+world sb
+region origin
+y 256
+seeds ap
+cut temperature -10 >= 0.15
+cut temperature -10 <= 0.58
+cut erosion -9,-8 <= -0.62
+flood 16 conn8 0.3739
+flood 8 conn8 0.626
+flood 4 conn8 0.797
+candidate 0.9373
+window 1320

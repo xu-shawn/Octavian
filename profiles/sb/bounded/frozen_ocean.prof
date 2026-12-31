@@ -1,0 +1,40 @@
+# Frozen ocean anywhere inside the world border, default world type.
+# Worlds by their joint worth; views at the centroids of real patches; a bar on the soft area.
+# Test run, floods lowered to count more finds: 397 patches of 43.4M+ and 21 of 49.2M+ in 700 s.
+target frozen_ocean
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -7.815 blur=743
+coarse continentalness -9 -10.000 blur=743
+gate temperature -10 0.500 0.1232
+gate continentalness -9 0.500 0.1232
+worthterm temperature -10 -43.228 blur=917
+worthterm continentalness -9 -51.884 blur=917
+worth 1 0 sub=2
+seq 0.006
+joint 0.03
+fine temperature -10 -10.000
+fine continentalness -9 -5.190
+fine continentalness -8 -2.839
+window 3856
+probe 16 6
+flood 16 conn8 31.62
+flood 8 conn8 38.08
+flood 4 38.61
+candidate 35.31
+table 1024 1024 exact screens=512:512
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 204 5 0.1 32 100000
+order 1
+view -0.85240 0.08548   # temperature: -0.457 +- 0.063 under patches, +- 0.092 over the world; 12.48 nats
+viewterm temperature -10 1 blur=1413
+view -0.40925 0.06643   # continentalness: -0.148 +- 0.040 under patches, +- 0.050 over the world; 4.42 nats
+viewterm continentalness -9 1 blur=1009
+view 0.00000 0.29370 slope   # temperature: 0.000 +- 0.222 under patches, +- 0.339 over the world; 0.28 nats
+viewterm temperature -10 1 blur=404
+viewterm temperature -8 1 blur=404
+lean 23:23:6:512
+soft -7 203 9 .20

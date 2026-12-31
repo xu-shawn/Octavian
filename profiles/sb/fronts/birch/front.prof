@@ -1,0 +1,18 @@
+# Front for birch forest and old growth birch forest at (0, 0): birch forest's own lines without its weirdness disc. It chooses the seeds for all of
+# them in one search.
+# It takes the time of the two one by one and finds 1.7 times as many large old growth birch forests; old growth birch forest alone is faster with its
+# own profile.
+# Its flood, candidate and window lines are not used. Needs a CUDA card. From the top folder:
+#   D=profiles/sb/fronts/birch; bin/origin $D/front.prof:$D/birch_forest.prof:$D/old_growth_birch_forest.prof START 0 DIR THREADS
+target birch_forest
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.116
+phasecost 1.193 weirdness -7 0.5 1.574 humidity -8 0.5 0.962 continentalness -9 0.5 0.422
+disc temperature -10 0.0246 0.1230 0:1 <= 1.381 z=1.42138
+disc humidity -8 0.1796 0.1942 0:1 <= 1.657 z=1.62079
+disc humidity -8,-7 0.1993 0.0581 0:1 <= 2.956 z=2.05209
+disc temperature -10 0.0245 0.1166 157:8 <= 5.679 z=1.81028 var=0.0630
+disc continentalness -9 0.2687 0.1541 209:8 <= 5.992 z=0.5

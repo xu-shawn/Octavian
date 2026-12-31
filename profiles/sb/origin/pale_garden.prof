@@ -1,0 +1,20 @@
+# Pale garden at (0, 0), default world type.
+# Phases and discs fitted to 3,200 sampler worlds with a patch of 1.04M or more at the origin.
+# Test run, floods lowered to count more finds: 604 patches of 0.65M+ and 117 of 0.73M+ in 3600 s.
+target pale_garden
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.142
+gate humidity -8 0.500 0.251
+phasecost 2.927 weirdness -7 0.5 3.424 humidity -8 0.5 2.172 weirdness -6 0.5 0.939 weirdness -5 0.0 0.014 continentalness -9 0.5 0.670
+disc humidity -8 0.3888 0.0776 86:g <= 4.839 z=1.49897
+disc continentalness -9 0.4315 0.1259 129:g <= 5.980 z=1.5
+disc erosion -9,-8 -0.2405 0.0940 72:8 <= 7.036 z=1.88758
+disc temperature -10,-8 0.0448 0.0862 72:8 <= 7.258 z=1.2276
+count 29 8 -5 32:3,64:8,96:12
+flood 8 conn8 lowpass=-5 near=2 0.2053
+flood 4 conn8 0.884
+window 1150
+candidate .94

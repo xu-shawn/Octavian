@@ -1,0 +1,62 @@
+# Sulfur caves anywhere inside the world border, default world type.
+# Wide windows with one phase sum, fitted to 3,788 patches of a run with open gates, then the joint worth; wide views at the patches' centroids.
+# Test run, floods lowered to count more finds: 886 patches of 3.5M+ and 12 of 4.2M+ in 660 s.
+target sulfur_caves
+world sb
+region bounded
+y 0
+seeds ap
+coarse erosion -9 2.167 blur=236
+coarse weirdness -7 -10.000 blur=236
+gate weirdness -7 0.500 0.12
+gate weirdness -6 0.500 0.30
+phasesum 0.28 weirdness -7 1.000 weirdness -6 0.40 erosion -9 0.42
+worthterm weirdness -7 -116.52 blur=230
+worthterm weirdness -6 -116.52 blur=230
+worthterm erosion -9 18.325 blur=264
+worth 1 0 sub=2
+trait erosion -9 113.7 blur=102
+seq 0.004
+joint 0.01
+fine weirdness -7 -10.000
+fine erosion -9 7.238
+fine weirdness -6 -5.228
+fine erosion -8 4.227
+fine humidity -8 -1.527
+fine humidity -7 -2.659
+fine weirdness -5 -2.151
+fine temperature -8 1.624
+fine erosion -6 2.660
+fine continentalness -9 0.281
+window 1500
+probe 16 6
+flood 16 conn8 2.73
+flood 8 conn8 3.0
+flood 4 3.25
+candidate 3.5
+table 256 256 exact screens=128:128
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 60 5 0.1 32 100000
+order 1
+view -1.30705 0.11038   # w7b200 w6b160
+viewterm weirdness -7 1 blur=200
+viewterm weirdness -6 1 blur=160
+view 0.57547 0.09232   # e9b264 e8b264
+viewterm erosion -9 1 blur=264
+viewterm erosion -8 1 blur=264
+view 0.05495 0.09041   # c9b160 c8b160 c7b160
+viewterm continentalness -9 1 blur=160
+viewterm continentalness -8 1 blur=160
+viewterm continentalness -7 1 blur=160
+view -0.20275 0.11512   # h8b264 h7b264
+viewterm humidity -8 1 blur=264
+viewterm humidity -7 1 blur=264
+view 0.00000 0.47862 slope   # c9b160 c8b160 c7b160
+viewterm continentalness -9 1 blur=160
+viewterm continentalness -8 1 blur=160
+viewterm continentalness -7 1 blur=160
+view 0.00000 0.58009 slope   # e9b160 e8b160
+viewterm erosion -9 1 blur=160
+viewterm erosion -8 1 blur=160
+lean 51:47:4:512

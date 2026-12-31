@@ -1,0 +1,66 @@
+# Grove anywhere inside the world border, default world type.
+# A limit on the phases of four octaves together beside the windows; worlds by their joint worth.
+# Test run, floods lowered to count more finds: 301 patches of 13.7M+ and 55 of 14.6M+ in 662 s.
+target grove
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -3.683 blur=483
+coarse erosion -9 -10.000 blur=483
+gate erosion -9 0.500 0.151
+gate temperature -10 0.500 0.22
+gate continentalness -9 0.500 0.3021
+phasesum 8.25 erosion -9 20.2 continentalness -9 10.0 temperature -10 8.8 humidity -8 5.5
+worthterm temperature -10 -15.018 blur=510
+worthterm continentalness -9 25.205 blur=510
+worthterm erosion -9 -48.038 blur=510
+worthterm humidity -8 44.403 blur=510
+worthterm erosion -8 -48.038 blur=510
+worth 1 0 sub=2 keep=0.08
+joint 0.05
+trait weirdness -7 -435 blur=200
+trait weirdness -6 -780 blur=200
+seq 0.0135
+fine erosion -9 -10.000
+fine temperature -10 -9.354
+fine continentalness -9 5.103
+fine humidity -8 3.929
+fine erosion -8 -4.694
+window 2333
+probe 16 6
+flood 32 conn8 8.683
+flood 16 conn8 10.72
+flood 8 conn8 11.19
+flood 4 11.15
+candidate 12.27
+table 512 512 exact screens=256:256
+scan 0.0004 1000 1024
+sites 64 0 80000
+soft -7 113 9 0.185
+share 84 5 0.1 32 100000
+order 1
+view -0.67119 0.08472   # erosion: -0.313 +- 0.058 under patches, +- 0.079 over the world; 7.89 nats
+viewterm erosion -9 1 blur=564
+view -0.73612 0.09678   # temperature: -0.580 +- 0.086 under patches, +- 0.186 over the world; 5.22 nats
+viewterm temperature -10 1 blur=564
+view 0.46742 0.09642   # continentalness: 0.181 +- 0.060 under patches, +- 0.077 over the world; 2.84 nats
+viewterm continentalness -9 1 blur=564
+view 0.28670 0.07718   # humidity: 0.108 +- 0.047 under patches, +- 0.060 over the world; 1.66 nats
+viewterm humidity -8 1 blur=226
+view 0.00000 0.39271 slope   # erosion: 0.000 +- 0.352 under patches, +- 0.791 over the world; 0.82 nats
+viewterm erosion -9 1 blur=141
+viewterm erosion -8 1 blur=141
+view -0.16011 0.15260   # erosion: -0.093 +- 0.116 under patches, +- 0.180 over the world; 0.28 nats
+viewterm erosion -9 1 blur=141
+viewterm erosion -8 1 blur=141
+viewterm erosion -9 -1.7361 blur=564
+view -0.14909 0.08800   # temperature: -0.030 +- 0.039 under patches, +- 0.044 over the world; 0.24 nats
+viewterm temperature -10 1 blur=846
+viewterm temperature -10 -0.66902 blur=564
+view 0.27080 0.22274   # continentalness: 0.111 +- 0.142 under patches, +- 0.185 over the world; 0.23 nats
+viewterm continentalness -9 1 blur=141
+viewterm continentalness -8 1 blur=141
+viewterm continentalness -7 1 blur=141
+viewterm continentalness -9 -1.7941 blur=564
+lean 22:24:6:512

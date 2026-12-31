@@ -1,0 +1,57 @@
+# Deep cold ocean anywhere inside the world border, default world type.
+# Worlds by the joint worth of continentalness and temperature, fitted to 3,000 real patches of a loose run; views at the patches' centroids.
+# Test run, floods lowered to count more finds: 211 patches of 28.5M+ and 13 of 32.3M+ in 440 s.
+target deep_cold_ocean
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 -2.902 blur=413
+coarse temperature -10 -1.415 blur=648
+coarse continentalness -9 -6.165 blur=648
+coarse continentalness -8 -10.000 blur=648
+fine continentalness -9 -9.067
+fine temperature -10 -1.415
+fine continentalness -8 -10.000
+gate temperature -10 0.500 0.2
+gate continentalness -9 0.5 0.085
+worthterm continentalness -9 -55 blur=680
+worthterm continentalness -8 -55 blur=680
+worthterm temperature -10 -9 blur=680
+worth 1 0 sub=2
+seq 0.004
+joint 0.1
+window 3219
+probe 16 6
+soft -7 240 7 0.16
+flood 64 conn8 19
+flood 32 conn8 22
+flood 16 conn8 25
+flood 8 conn8 14
+flood 4 26.5
+candidate 29.18
+table 1024 1024 exact screens=512:512
+scan 0.0005 1000 1024
+sites 64 0 80000
+share 128 5 0.1 11 100000
+order 1
+view -0.52978 0.04535   # continentalness: -0.388 +- 0.039 over patches, +- 0.075 over the world; 13.66 nats
+viewterm continentalness -9 1 blur=680
+viewterm continentalness -8 1 blur=560
+view -0.28741 0.04475   # temperature: -0.276 +- 0.044 over patches, +- 0.223 over the world; 1.91 nats
+viewterm temperature -10 1 blur=440
+viewterm temperature -8 1 blur=440
+view 0.00000 0.13679 slope   # temperature: +- 0.131 over patches, +- 0.442 over the world; 1.53 nats
+viewterm temperature -10 1 blur=320
+viewterm temperature -8 1 blur=320
+view 0.05334 0.02586   # temperature: 0.042 +- 0.023 over patches, +- 0.051 over the world; 0.74 nats
+viewterm temperature -10 1 blur=320
+viewterm temperature -8 1 blur=320
+viewterm temperature -10 -1.20331 blur=440
+viewterm temperature -8 -1.20331 blur=440
+view 0.17688 0.15138   # continentalness: 0.088 +- 0.107 over patches, +- 0.150 over the world; 0.26 nats
+viewterm continentalness -9 1 blur=200
+viewterm continentalness -8 1 blur=200
+viewterm continentalness -9 -1.71158 blur=680
+viewterm continentalness -8 -1.71158 blur=560
+lean 10:13:1:512

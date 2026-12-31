@@ -1,0 +1,49 @@
+# Deep dark anywhere inside the world border, default world type.
+# Chosen, scanned and flooded for patches of 100M or more.
+# Test run, floods lowered to count more finds: 464 patches of 95M+, 143 of 100M+ and 14 of 110M+ in 6000 s.
+# worthterm, joint, joint2: the joint worth fitted to exact counts of 95M or more; the last terms only for worlds that pass the first two octaves.
+# gate, phasecost: one limit on the phases of all octaves together, from 550 large patches.
+# soft: only places whose soft area (1.8 times the radius of a wanted patch) is 0.30 or more get a flood, some 3 a world.
+# flood .. mean: large patches hang together by necks and fall apart on one lattice or another, so the bar is on the mean of the estimates.
+target deep_dark
+world sb
+region bounded
+y -64
+seeds ap
+coarse continentalness -9 5.478 blur=950
+coarse erosion -9 -10.000 blur=950
+table 512 512 exact
+gate erosion -9 0.500 0.105
+gate continentalness -9 0.500 0.250
+phasecost 4.4 erosion -9 .5 17.9 continentalness -9 .5 5.1 weirdness -7 .5 .97 weirdness -6 .5 .57 erosion -8 .5 .37 erosion -6 .5 .24 continentalness -7 0 .23
+worthterm erosion -9 -123 blur=1229
+worthterm continentalness -9 80 blur=1290
+worth 1 0 sub=2
+seq 0.006 way=0.03
+joint 0.025 every=2
+joint2 0.2
+jointterm erosion -9 -123 blur=1229
+jointterm continentalness -9 80 blur=1290
+jointterm erosion -8 -120 blur=1075
+jointterm continentalness -8 42 blur=1050
+jointtrait weirdness -7 600 blur=128
+jointtrait weirdness -6 300 blur=64
+scan 0.001 30 1024
+fine erosion -9 -10.000
+fine continentalness -9 5.174
+fine erosion -8 -4.179
+fine continentalness -8 2.817
+fine continentalness -7 1.424
+sites 64 0 80000
+window 5486
+share 282 5 0.1 96 1000
+soft -7 188 14 0.3 100 -8 7
+take 128
+hold 64 60 512
+probe 16 6
+flood 64 conn8 80 starts=2
+flood 32 conn8 mean 85
+flood 16 conn8 mean 85
+flood 8 conn8 mean 85
+flood 4 mean 92
+candidate 95

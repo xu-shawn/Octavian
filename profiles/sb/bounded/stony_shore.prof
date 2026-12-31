@@ -1,0 +1,58 @@
+# Stony shore anywhere inside the world border, default world type.
+# Pairs of cells moved to their middle; value, slopes and curves come from one table; the first flood loses 1 to 3% of the patches of 1.3M.
+# Test run, floods lowered to count more finds: 219 patches of 0.98M+ and 13 of 1.11M+ in 887 s.
+target stony_shore
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 1 blur=160
+coarse continentalness -8 1 blur=160
+coarse erosion -9 1 blur=160
+coarse erosion -8 1 blur=160
+gate erosion -9 0.5 0.03
+gate weirdness -7 0 0.05
+gate weirdness -6 0 0.06
+gate continentalness -8 0.5 0.25
+fine continentalness -9 1
+fine continentalness -8 1
+fine continentalness -7 1
+fine erosion -9 1
+fine erosion -8 1
+fine erosion -6 1
+sites 64 0 80000
+share 16 10 0.05 128 333
+window 1500
+probe 2 24
+flood 4 conn8 0.55
+candidate 0.9
+soft -6 45 7 0 1500 -7 3
+table 128 128 exact
+scan 0.0025 1500 1024
+view -0.14940 0.02742
+viewterm continentalness -9 1 blur=104
+viewterm continentalness -8 1 blur=104
+viewterm continentalness -7 1 blur=104
+viewterm continentalness -6 1 blur=104
+view 0.00000 0.28227 slope fd
+viewterm continentalness -9 1 blur=104
+viewterm continentalness -8 1 blur=104
+viewterm continentalness -7 1 blur=104
+viewterm continentalness -6 1 blur=104
+view 0.00000 2.57286 curve fd move
+viewterm continentalness -9 1 blur=104
+viewterm continentalness -8 1 blur=104
+viewterm continentalness -7 1 blur=104
+viewterm continentalness -6 1 blur=104
+view -0.48917 0.06061
+viewterm erosion -9 1 blur=270
+viewterm erosion -8 1 blur=270
+view 0.03360 0.04364
+viewterm continentalness -9 1 blur=59
+viewterm continentalness -8 1 blur=59
+viewterm continentalness -7 1 blur=59
+viewterm continentalness -6 1 blur=59
+viewterm continentalness -9 -1.15 blur=104
+viewterm continentalness -8 -1.15 blur=104
+viewterm continentalness -7 -1.15 blur=104
+viewterm continentalness -6 -1.15 blur=104

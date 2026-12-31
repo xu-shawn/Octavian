@@ -1,0 +1,18 @@
+# Bamboo jungle at (0, 0), default world type.
+# Phases and discs fitted to 3,200 sampler worlds with a patch of 3.6M or more at the origin.
+# Test run, floods lowered to count more finds: 135 patches of 2.0M+ and 41 of 2.3M+ in 2603 s.
+target bamboo_jungle
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.126
+gate weirdness -7 0.500 0.296
+phasecost 1.518 humidity -8 0.5 4.018 weirdness -7 0.5 1.224 humidity -7 0.5 0.345 weirdness -6 0.5 0.186
+disc humidity -8 0.3367 0.2108 107:g <= 1.794 z=0.433081
+disc temperature -10 0.3721 0.0974 0:1 <= 3.616 z=2.14612
+disc humidity -8,-7 0.3499 0.0628 161:g <= 3.736 z=3
+count 54 8 -5 32:2,64:7,96:10,128:15,160:20
+flood 4 conn8 3.06
+window 2140
+candidate 3.4

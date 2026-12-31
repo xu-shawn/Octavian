@@ -1,0 +1,66 @@
+# Snowy plains anywhere inside the world border, default world type.
+# Worlds by the joint worth of four octaves, fitted to 1,794 patches of 36M or more; eight views with wide blurs.
+# Test run, floods lowered to count more finds: 97 patches of 41.4M+ and 15 of 44.1M+ in 710 s.
+target snowy_plains
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -9.643 blur=789
+coarse continentalness -9 10.000 blur=789
+gate temperature -10 0.5 0.200
+gate continentalness -9 0.500 0.360
+gate humidity -8 0.500 0.360
+phasesum 0.290 temperature -10 1.000 continentalness -9 0.450 humidity -8 0.300
+worthterm temperature -10 -40.5 blur=930
+worthterm continentalness -9 50 blur=930
+worthterm humidity -8 -101 blur=930
+worthterm erosion -9 15 blur=930
+worth 1 0 sub=2
+seq 0.012
+joint 0.015
+fine temperature -10 -10.000
+fine continentalness -9 4.205
+fine humidity -8 -5.162
+fine weirdness -7 -1.943
+fine weirdness -6 -1.389
+fine humidity -7 -2.892
+fine continentalness -8 1.865
+fine erosion -9 0.984
+fine continentalness -7 1.590
+window 2998
+probe 16 6
+flood 64 conn8 21
+flood 32 conn8 24.37
+flood 16 conn8 29.58
+flood 8 conn8 34.6
+flood 4 35.86
+candidate 39.45
+table 1024 1024 exact screens=512:512
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 140 5 0.1 32 100000
+order 1
+view -0.70472 0.06396   # temperature: -0.554 +- 0.057 over patches, +- 0.122 over the world; 10.60 nats
+viewterm temperature -10 1 blur=959
+viewterm temperature -8 1 blur=527
+view 0.36572 0.06621   # continentalness: 0.159 +- 0.044 over patches, +- 0.058 over the world; 3.82 nats
+viewterm continentalness -9 1 blur=815
+viewterm continentalness -8 1 blur=527
+view -0.24233 0.04745   # humidity: -0.084 +- 0.028 over patches, +- 0.035 over the world; 2.99 nats
+viewterm humidity -8 1 blur=527
+view 0.14873 0.08565   # erosion: 0.025 +- 0.035 over patches, +- 0.039 over the world; 0.22 nats
+viewterm erosion -9 1 blur=815
+viewterm erosion -8 1 blur=527
+view 0.00000 0.16115 slope   # temperature: +- 0.132 over patches, +- 0.228 over the world; 0.43 nats
+viewterm temperature -10 1 blur=527
+viewterm temperature -8 1 blur=527
+view 0.13518 0.04025   # humidity: 0.014 +- 0.013 over patches, +- 0.014 over the world; 0.52 nats
+viewterm humidity -8 1 blur=384
+viewterm humidity -8 -1.27006 blur=527
+view 0.10899 0.11452   # temperature: 0.071 +- 0.092 over patches, +- 0.156 over the world; 0.30 nats
+viewterm temperature -10 1 blur=384
+viewterm temperature -8 1 blur=384
+viewterm temperature -10 -1.51225 blur=959
+viewterm temperature -8 -1.51225 blur=527
+lean 22:22:2:512

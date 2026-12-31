@@ -1,0 +1,51 @@
+# Ocean anywhere inside the world border, default world type.
+# Views fitted with each patch's place left free; few floods behind the soft area; a low bar at step 16, where ragged patches fall apart.
+# Test run, floods lowered to count more finds: 129 patches of 40.1M+ and 10 of 45.4M+ in 700 s.
+target ocean
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 -10 blur=800
+coarse continentalness -8 -7 blur=800
+table 1024 256 exact
+gate continentalness -9 0.5 0.154
+gate continentalness -7 0 0.5
+gate temperature -10 0 0.072
+trait temperature -10 -3150 blur=847
+trait continentalness -9 2036 blur=847
+trait continentalness -7 -1.165e+04 blur=847
+seq 4e-05
+scan 0.04 1000 1024
+view -0.35378 0.05255   # c9: 4.05 nats
+viewterm continentalness -9 1 blur=592
+viewterm continentalness -9 0.46362 blur=1200
+view 0.01222 0.05846   # t10: 1.16 nats
+viewterm temperature -10 1 blur=212
+viewterm temperature -10 0.87664 blur=592
+view 0.00000 0.14064 slope   # t10: 2.06 nats
+viewterm temperature -10 0.90267 blur=212
+viewterm temperature -10 1 blur=592
+view 0.00000 0.15492 curve   # t10: 1.80 nats
+viewterm temperature -10 1 blur=350
+view -0.11387 0.04581   # c9: 0.59 nats
+viewterm continentalness -9 -0.47647 blur=592
+viewterm continentalness -9 1 blur=1200
+view 0.01053 0.02314   # t10: 0.50 nats
+viewterm temperature -10 -0.29361 blur=212
+viewterm temperature -10 1 blur=592
+view 0.00000 0.03874 slope   # t10: 0.98 nats
+viewterm temperature -10 -0.15802 blur=212
+viewterm temperature -10 1 blur=592
+fine continentalness -9 -10
+fine continentalness -8 -7
+fine continentalness -7 -4
+window 5200
+sites 64 0 80000
+probe 16 6
+flood 16 conn8 22
+flood 8 conn8 34
+flood 4 34
+candidate 40
+share 154 5 0.05 24 32
+soft -8 308 7 0 2000 -9 3 2

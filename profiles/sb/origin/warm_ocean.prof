@@ -1,0 +1,20 @@
+# Warm ocean at (0, 0), default world type.
+# Phases and one wide mean a climate, fitted half to 200 real patches of 41.5M or more and half to sampler worlds of 62.5M.
+# Test run, floods lowered to count more finds: 81 patches of 43.7M+ and 31 of 46.8M+ in 919 s.
+target warm_ocean
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.500 0.1301
+gate continentalness -9 0.500 0.1933
+phasecost 1.066 temperature -10 0.5 2.831 continentalness -9 0.5 2.326
+disc temperature -10 1.0149 0.2376 700:g <= 4.460 z=2.12
+disc continentalness -9 -0.3791 0.1134 600:g <= 7.059 z=1.50
+flood 256 conn8 lowpass=-8 near=2 26
+flood 32 conn8 41
+flood 16 conn8 41
+flood 8 41
+flood 4 42
+candidate 48
+window 5962

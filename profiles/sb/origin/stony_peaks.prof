@@ -1,0 +1,19 @@
+# Stony peaks at (0, 0), default world type.
+# Phases and discs fitted to 3,128 sampler worlds with a patch of 1.37M or more at the origin (about one seed in e^37 has one).
+target stony_peaks
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.131
+gate erosion -9 0.500 0.214
+gate weirdness -6 0.500 0.379
+gate weirdness -5 0.000 0.342
+phasecost 3.939 weirdness -7 0.5 5.104 erosion -9 0.5 2.123 weirdness -6 0.5 0.720 weirdness -5 0.0 1.198 erosion -8 0.5 1.111 continentalness -9 0.5 0.341
+disc temperature -10 0.3777 0.0906 0:1 <= 6.203 z=1.5
+disc erosion -9,-8 -0.8430 0.1001 124:8 <= 7.488 var=0.3292
+flood 16 conn8 0.3739
+flood 8 conn8 0.626
+flood 4 conn8 0.797
+candidate 0.9373
+window 1320

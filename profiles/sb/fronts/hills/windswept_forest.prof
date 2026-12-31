@@ -1,0 +1,15 @@
+# Windswept forest behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target windswept_forest
+world sb
+region origin
+y 256
+seeds ap
+cut humidity -8,-7 >= 0.10
+cut temperature -10 <= 0.18
+flood 128 conn8 lowpass=-8 near=2 0.218
+flood 16 conn8 0.33
+flood 8 conn8 0.574
+flood 4 conn8 0.73
+candidate 0.858
+window 1134

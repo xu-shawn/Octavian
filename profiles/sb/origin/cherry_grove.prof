@@ -1,0 +1,21 @@
+# Cherry grove at (0, 0), default world type.
+# Phases and discs fitted to 3,706 real patches of 1.1M or more from worlds that nothing had chosen, moved to the origin.
+# Test run, floods lowered to count more finds: 132 patches of 0.86M+ and 20 of 0.98M+ in 880 s.
+target cherry_grove
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.129
+gate humidity -8 0.500 0.341
+gate continentalness -9 0.500 0.454
+gate weirdness -6 0.500 0.496
+phasecost 3.595 weirdness -7 0.5 4.176 humidity -8 0.5 1.746 continentalness -9 0.5 1.198 weirdness -6 0.5 1.140 weirdness -5 0.0 0.090
+disc continentalness -9 0.7447 0.1759 0:1 <= 6.056 z=1
+disc weirdness -7 0.3175 0.0781 45:8,179:8 <= 7.521
+disc humidity -8 -0.2213 0.0617 0:1,134:8,268:8 <= 8.575
+disc temperature -10 -0.0070 0.1029 134:8 <= 9.283 var=0.0748
+flood 16 conn8 0.236
+flood 8 conn8 0.82
+candidate 0.96
+window 1432

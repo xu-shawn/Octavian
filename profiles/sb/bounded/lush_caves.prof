@@ -1,0 +1,38 @@
+# Lush caves anywhere inside the world border, default world type.
+# A phase sum and the joint worth; views and soft area fitted at the centroids of 1,147 patches of 30.5M or more; floods for patches near 39M.
+# Test run, floods lowered to count more finds: 375 patches of 32.2M+ and 35 of 36.5M+ in 670 s.
+target lush_caves
+world sb
+region bounded
+y -16
+seeds ap
+coarse humidity -8 10.000 blur=560
+coarse continentalness -9 -1.747 blur=560
+table 256 256 exact
+gate humidity -8 0.5 0.15
+phasesum 0.17 humidity -8 1 continentalness -9 0.2 humidity -7 0.13 weirdness -7 -0.05
+worthterm humidity -8 155 blur=600
+worthterm continentalness -9 -26 blur=600
+worthterm humidity -7 58 blur=420
+worthterm continentalness -8 -19 blur=550
+worthterm erosion -9 7 blur=700
+worth 1 0 sub=2 keep=0.0674
+seq 0.0015
+joint 0.005
+scan 0.0025 300 1024
+fine humidity -8 10.000
+fine continentalness -9 -2.599
+fine humidity -7 4.442
+fine erosion -9 0.724
+sites 64 0 80000
+window 2994
+share 180 5 0.02 160 250
+order 5.9
+soft -7 130 7 0.385 1500 -7 3 2
+candidate 33
+probe 16 6
+flood 64 conn8 lowpass=-7 near=1 23
+flood 32 conn8 25
+flood 16 conn8 28
+flood 8 conn8 30.5
+flood 4 31

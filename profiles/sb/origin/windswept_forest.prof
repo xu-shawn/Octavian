@@ -1,0 +1,18 @@
+# Windswept forest at (0, 0), default world type.
+# Phases and discs fitted to 2,000 sampler worlds with a patch of 0.92M or more at the origin.
+# Test run, floods lowered to count more finds: 71 patches of 0.65M+ and 26 of 0.69M+ in 14400 s.
+target windswept_forest
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.131
+gate humidity -8 0.500 0.372
+phasecost 3.189 weirdness -7 0.5 3.472 humidity -8 0.5 1.185 weirdness -6 0.5 0.865 weirdness -5 0.0 0.206 erosion -9 0.5 0.677 continentalness -9 0.5 0.231 erosion -5 0.0 0.224
+disc erosion -9 0.4319 0.1135 122:g <= 4.359 z=1.49887
+disc humidity -8 0.3185 0.0940 81:g <= 4.989 z=2.01888
+disc erosion -9,-8,-6,-5 0.4987 0.0332 0:1 <= 5.268 z=2.75501
+flood 32 conn8 lowpass=-8 near=2 0.2695
+flood 4 conn8 0.6168
+candidate 0.8649
+window 1082

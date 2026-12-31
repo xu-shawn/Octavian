@@ -1,0 +1,20 @@
+# Snowy taiga at (0, 0), default world type.
+# Phases and discs fitted to 871 real patches of 18M or more moved to the origin, for a gate shared by several targets (family=1).
+# Test run, floods lowered to count more finds: 595 patches of 16M+, 103 of 18M+ and 14 of 20M+ in 3600 s.
+target snowy_taiga
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.500 0.136
+gate continentalness -9 0.500 0.176
+gate temperature -8 0.500 0.441
+phasecost 2.775 temperature -10 0.5 3.989 continentalness -9 0.5 2.665 humidity -8 0.5 1.347 erosion -9 0.0 0.114
+disc temperature -10 -0.7655 0.1929 359:g <= 3.771 z=1.75347
+disc temperature -10 -0.4349 0.0673 1077:g <= 8.669 z=2.27137
+disc continentalness -9 0.1069 0.0322 1077:g <= 8.160 z=0.79779
+count 144 8 -5 32:1,64:5,96:9,128:13,160:17,192:20,224:27
+flood 128 conn8 lowpass=-8 near=2 0.9171
+flood 16 conn8 17.31
+candidate 20.36
+window 5776

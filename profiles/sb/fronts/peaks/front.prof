@@ -1,0 +1,19 @@
+# Front for stony, jagged and frozen peaks at (0, 0), fitted to 31,200 sampler worlds from 39 runs. It chooses the seeds for all of them in one search.
+# Its phase cost is the gate itself, in steps (gatesteps); the gate lines hold all of it and serve only where the steps cannot run.
+# Its flood, candidate and window lines are not used. Needs a CUDA card. From the top folder:
+#   D=profiles/sb/fronts/peaks; bin/origin $D/front.prof:$D/stony_peaks.prof:$D/jagged_peaks.prof:$D/frozen_peaks.prof START 0 DIR THREADS
+target frozen_peaks
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.5 0.202
+gate erosion -9 0.5 0.361
+phasecost 3.606 weirdness -7 0.5 4.922 erosion -9 0.5 2.809 weirdness -6 0.5 0.729 weirdness -5 0 0.493 erosion -8 0.5 0.663 continentalness -9 0.5 0.429
+gatesteps 0.1397 1.750 2.269
+disc erosion -9 -0.6559 0.1007 157:g <= 6.178 z=2.000
+disc continentalness -9 0.3511 0.1341 157:g <= 8.215 z=1.729
+disc weirdness -7,-6 0.4495 0.1053 0:1,0:1,0:1,0:1,130:8 abs <= 8.591 z=2.604
+flood 128 conn8 lowpass=-8 near=2 0.2585
+candidate 1.62
+window 1392

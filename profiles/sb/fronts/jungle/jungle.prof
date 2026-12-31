@@ -1,0 +1,13 @@
+# Jungle behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target jungle
+world sb
+region origin
+y 256
+seeds ap
+cut weirdness -7,-6 <= 0.15
+flood 64 conn8 lowpass=-8 near=2 0.12
+flood 8 conn8 4.296
+candidate 5.054
+window 2964
+count 74 8 -5 32:1,64:6,96:9,128:14,160:18,192:23,224:27

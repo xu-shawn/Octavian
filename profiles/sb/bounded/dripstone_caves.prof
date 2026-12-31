@@ -1,0 +1,37 @@
+# Dripstone caves anywhere inside the world border, default world type.
+# A joint sum of the phases in place of windows; wide views at the centroids of large patches.
+# Test run, floods lowered to count more finds: 116 patches of 113M+ and 25 of 121M+ in 884 s.
+target dripstone_caves
+world sb
+region bounded
+y 0
+seeds ap
+coarse continentalness -9 1 blur=512
+coarse erosion -9 0.3 blur=512
+coarse continentalness -8 1 blur=1024
+gate continentalness -9 0.5 .13
+phasesum -0.12 continentalness -9 1 continentalness -8 0.183 humidity -8 -0.126 weirdness -7 -0.233 weirdness -6 -0.139
+worthterm continentalness -9 107.37 blur=1205
+worth 1 -1e30
+seq 0.0075 0.0018 quick way=.05
+fine continentalness -9 1
+fine erosion -9 0.3
+fine continentalness -8 1
+window 8000
+probe 16 6
+flood 64 conn8 78
+flood 16 conn8 92
+flood 4 95
+candidate 100
+table 512 512 exact screens=256:256
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 325 5 0.1 128 100000
+order 1
+view 0.39773 0.03255   # continentalness: 0.261 +- 0.026 over patches, +- 0.045 over the world; 17.07 nats
+viewterm continentalness -9 1 blur=1278
+viewterm continentalness -8 1 blur=601
+view 0.38096 0.16743   # erosion: 0.033 +- 0.049 over patches, +- 0.051 over the world; 0.21 nats
+viewterm erosion -9 1 blur=601
+viewterm erosion -8 1 blur=601
+lean 11:9.5:8:512

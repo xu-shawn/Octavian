@@ -1,0 +1,12 @@
+# Bamboo jungle behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target bamboo_jungle
+world sb
+region origin
+y 256
+seeds ap
+cut weirdness -7,-6 >= -0.15
+flood 16 conn8 1.332
+flood 8 conn8 3.085
+candidate 3.63
+window 2149

@@ -1,0 +1,21 @@
+# Grove at (0, 0), default world type.
+# Phases and discs fitted together to real patches at the origin.
+# Test run, floods lowered to count more finds: 71 patches of 7.5M+ and 19 of 8M+ in 1210 s.
+target grove
+world sb
+region origin
+y 256
+seeds ap
+gate erosion -9 0.500 0.121
+gate temperature -10 0.500 0.309
+gate continentalness -9 0.500 0.441
+gate temperature -8 0.500 0.496
+phasecost 4.191 erosion -9 0.5 3.895 temperature -10 0.5 2.674 continentalness -9 0.5 1.787 humidity -8 0.5 1.230
+disc temperature -10 -0.6060 0.1086 378:g <= 6.168
+disc erosion -9 -0.4602 0.1239 168:g <= 7.152 z=1.72792
+disc erosion -9,-8 -0.1890 0.0349 756:g <= 9.022 z=2.03132
+count 84 8 -5 32:2,64:5,96:9,128:13,160:18
+flood 8 conn8 near=2 7.254
+flood 4 conn8 8.373
+candidate 9.851
+window 3358

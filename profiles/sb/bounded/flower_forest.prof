@@ -1,0 +1,67 @@
+# Flower forest anywhere inside the world border, default world type.
+# Worlds by their joint worth; views at the patches' centroids; a soft area before the floods.
+# Test run, floods lowered to count more finds: 1,338 patches of 3.18M+ and 65 of 3.6M+ in 663 s.
+target flower_forest
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 -10.000 blur=221
+coarse continentalness -9 2.071 blur=221
+coarse weirdness -7 -8.312 blur=221
+gate humidity -7 0.500 0.2244
+gate humidity -8 0.5 0.138
+gate weirdness -7 0.500 0.2431
+worthterm continentalness -9 9.0216 blur=255
+worthterm humidity -8 -76.818 blur=255
+worthterm continentalness -8 9.0216 blur=255
+worthterm humidity -7 -76.818 blur=255
+worthterm continentalness -7 9.0216 blur=255
+worthterm weirdness -7 -73.11 blur=255
+worth 1 0 sub=2
+joint 0.06
+seq 0.004
+fine humidity -8 -10.000
+fine weirdness -7 -3.466
+fine continentalness -9 2.053
+fine humidity -7 -4.454
+fine weirdness -6 -1.868
+fine erosion -9 1.326
+fine continentalness -8 1.267
+fine weirdness -5 -2.185
+fine temperature -10 0.367
+window 1500
+probe 16 6
+flood 16 conn8 1.666
+flood 8 conn8 2.181
+flood 4 2.435
+candidate 2.862
+table 256 256 exact screens=128:128
+scan 0.0003 1000 1024
+sites 64 0 80000
+soft -7 57 9 0.17
+share 40 5 0.1 32 100000
+order 1
+view -0.43413 0.04027   # humidity: -0.319 +- 0.035 over patches, +- 0.067 over the world; 11.63 nats
+viewterm humidity -8 1 blur=278
+viewterm humidity -7 1 blur=278
+view -0.40725 0.06922   # weirdness: -0.157 +- 0.043 over patches, +- 0.055 over the world; 4.15 nats
+viewterm weirdness -7 1 blur=195
+viewterm weirdness -6 1 blur=153
+view 0.02327 0.04327   # temperature: 0.023 +- 0.043 over patches, +- 0.314 over the world; 1.50 nats
+viewterm temperature -10 1 blur=153
+viewterm temperature -8 1 blur=153
+view 0.31686 0.10203   # continentalness: 0.200 +- 0.081 over patches, +- 0.133 over the world; 1.31 nats
+viewterm continentalness -9 1 blur=278
+viewterm continentalness -8 1 blur=278
+viewterm continentalness -7 1 blur=278
+view 0.13965 0.10735   # erosion: 0.104 +- 0.093 over patches, +- 0.185 over the world; 0.47 nats
+viewterm erosion -9 1 blur=153
+viewterm erosion -8 1 blur=153
+view 0.00000 0.24366 slope   # temperature: +- 0.231 over patches, +- 0.730 over the world; 1.40 nats
+viewterm temperature -10 1 blur=153
+viewterm temperature -8 1 blur=153
+view 0.00000 0.54229 slope   # humidity: +- 0.435 over patches, +- 0.730 over the world; 0.39 nats
+viewterm humidity -8 1 blur=111
+viewterm humidity -7 1 blur=111
+lean 17:19:1:512

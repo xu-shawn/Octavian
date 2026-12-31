@@ -1,0 +1,24 @@
+# Frozen ocean at (0, 0), default world type.
+# Phases, a cut at the origin and the soft area at 3 x 3 centres, fitted to 844 real patches of 31M or more from runs with every gate open.
+# Test run, floods lowered to count more finds: 132 patches of 24.9M+ and 14 of 28.5M+ in 900 s.
+target frozen_ocean
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.500 0.1086
+gate continentalness -9 0.500 0.2548
+cut temperature -10 <= -0.4479 skip=1.59
+cut continentalness -9 <= 0.1354 skip=1.79
+cut continentalness -9 >= -0.6450 skip=1.79
+areagrid 1024 1454 <= -49.4588
+areablur 700
+areachannel temperature -0.65397 0.06310
+areachannel continentalness -0.29090 0.06204
+area temperature -10 <= -49.2981 -50.3299
+area continentalness -9 <= -51.9647 -53.9593
+count 161 8 -5 32:1,64:3,96:7,128:11,160:14,192:18,224:22,256:26,289:34
+flood 16 conn8 20
+flood 8 conn8 26
+candidate 28
+window 6400

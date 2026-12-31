@@ -1,0 +1,15 @@
+# Frozen peaks behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target frozen_peaks
+world sb
+region origin
+y 256
+seeds ap
+cut weirdness -7,-6 >= 0.32
+cut temperature -10 <= 0.20
+flood 32 conn8 0.1
+flood 16 conn8 0.3
+flood 8 conn8 0.62
+flood 4 conn8 0.878
+candidate 1.0
+window 1500

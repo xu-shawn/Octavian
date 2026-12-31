@@ -1,0 +1,13 @@
+# Birch forest behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target birch_forest
+world sb
+region origin
+y 256
+seeds ap
+cut weirdness -7 <= 0.1
+flood 8 conn8 lowpass=-4 near=2 0.4613
+flood 4 conn8 1.155
+candidate 1.81
+window 1500
+count 50 8 -5 32:3,64:7,96:11

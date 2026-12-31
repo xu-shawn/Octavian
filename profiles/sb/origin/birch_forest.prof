@@ -1,0 +1,21 @@
+# Birch forest at (0, 0), default world type.
+# Phases and discs fitted to 15,586 cells of real patches of 2.0M or more, each weighed by the seeds that could have found it.
+# Test run, floods lowered to count more finds: 326 patches of 1.53M+ and 40 of 1.75M+ in 890 s.
+target birch_forest
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.116
+phasecost 1.193 weirdness -7 0.5 1.574 humidity -8 0.5 0.962 continentalness -9 0.5 0.422
+disc temperature -10 0.0246 0.1230 0:1 <= 1.381 z=1.42138
+disc humidity -8 0.1796 0.1942 0:1 <= 1.657 z=1.62079
+disc humidity -8,-7 0.1993 0.0581 0:1 <= 2.956 z=2.05209
+disc weirdness -7 -0.2451 0.0880 52:8,157:8 <= 5.363 z=1.14843
+disc temperature -10 0.0245 0.1166 157:8 <= 5.679 z=1.81028 var=0.0630
+disc continentalness -9 0.2687 0.1541 209:8 <= 5.992 z=0.5
+flood 8 conn8 lowpass=-4 near=2 0.4613
+flood 4 conn8 1.155
+candidate 1.81
+window 1500
+count 50 8 -5 32:3,64:7,96:11

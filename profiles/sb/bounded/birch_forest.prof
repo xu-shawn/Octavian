@@ -1,0 +1,63 @@
+# Birch forest anywhere inside the world border, default world type.
+# Views at the centroids of 2,976 real patches of 2.5M or more; the choice of worlds fitted to 10,215 patches of 2.0M or more from runs that chose
+# nothing.
+# Test run, floods lowered to count more finds: 146 patches of 2.68M+ and 27 of 2.87M+ in 660 s.
+target birch_forest
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 3.844 blur=204
+coarse continentalness -9 2.118 blur=204
+coarse erosion -9 1.152 blur=204
+coarse weirdness -7 -10.000 blur=204
+table 256 256 exact
+gate humidity -8 0.5 0.1617
+gate weirdness -7 0.5 0.13
+trait humidity -8 607 blur=200
+trait humidity -7 900 blur=200
+trait continentalness -9 47 blur=200
+trait weirdness -7 3978 blur=200
+seq 1.857e-05
+scan 0.0025 500 1024
+fine weirdness -7 -10.000
+fine continentalness -9 6.989
+fine humidity -8 9.400
+fine weirdness -6 -4.538
+fine erosion -9 3.355
+fine continentalness -8 3.908
+fine humidity -7 3.954
+window 1500
+sites 64 0 80000
+view -0.36173 0.06171
+viewterm weirdness -7 1 blur=187
+view 0.17189 0.03529
+viewterm humidity -8 1 blur=230
+viewterm humidity -7 1 blur=230
+view 0.36868 0.10610
+viewterm continentalness -9 1 blur=267
+viewterm continentalness -8 1 blur=267
+view 0.02254 0.04026
+viewterm temperature -10 1 blur=187
+viewterm temperature -8 1 blur=187
+view 0.00000 0.20189 slope
+viewterm temperature -10 1 blur=187
+viewterm temperature -8 1 blur=187
+view 0.00000 0.36090 slope
+viewterm humidity -8 1 blur=107
+viewterm humidity -7 1 blur=107
+view 0.16284 0.08967
+viewterm erosion -9 1 blur=150
+viewterm erosion -8 1 blur=150
+view 0.05544 0.03928
+viewterm humidity -8 1 blur=107
+viewterm humidity -7 1 blur=107
+viewterm humidity -8 -1 blur=230
+viewterm humidity -7 -1 blur=230
+probe 16 6
+flood 16 conn8 1.297
+flood 8 conn8 1.643
+flood 4 2.028
+candidate 2.41
+share 36 5 0.05 32 83
+soft -6 80 7 0 900 -8 3 2

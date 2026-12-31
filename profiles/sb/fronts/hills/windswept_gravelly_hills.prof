@@ -1,0 +1,14 @@
+# Windswept gravelly hills behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target windswept_gravelly_hills
+world sb
+region origin
+y 256
+seeds ap
+cut temperature -10 <= -0.15
+cut humidity -8,-7 <= -0.09
+flood 16 conn8 0.1077
+flood 8 conn8 0.2905
+flood 4 conn8 0.5396
+candidate 0.6348
+window 1072

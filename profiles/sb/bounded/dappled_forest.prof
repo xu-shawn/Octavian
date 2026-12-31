@@ -1,0 +1,67 @@
+# Dappled forest anywhere inside the world border, default world type.
+# Worlds by the joint worth of six octaves; views at the patches' centroids; a soft area before the floods.
+# Test run, floods lowered to count more finds: 125 patches of 3.33M+ and 21 of 3.55M+ in 660 s.
+target dappled_forest
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 -10.000 blur=227
+coarse continentalness -9 1.720 blur=227
+coarse weirdness -7 7.981 blur=227
+gate weirdness -7 0.500 0.1745
+gate humidity -8 0.5 0.123
+gate humidity -7 0.500 0.4113
+worthterm continentalness -9 7.249 blur=248
+worthterm humidity -8 -68.745 blur=248
+worthterm continentalness -8 7.249 blur=248
+worthterm humidity -7 -68.745 blur=248
+worthterm continentalness -7 7.249 blur=248
+worthterm weirdness -7 56.858 blur=248
+worth 1 -1e30 sub=1
+seq 0.0018
+joint 0.14
+fine humidity -8 -10.000
+fine weirdness -7 3.232
+fine temperature -10 -1.895
+fine continentalness -9 2.290
+fine humidity -7 -2.731
+window 1500
+probe 16 6
+flood 16 conn8 1.906
+flood 8 conn8 2.101
+flood 4 2.274
+candidate 2.74
+table 256 256 exact
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 44 5 0.1 32 100000
+soft -6 74 7 .17
+order 1
+view -0.45883 0.04173   # humidity: 10.85 nats
+viewterm humidity -8 1 blur=240
+viewterm humidity -7 1 blur=240
+view 0.37076 0.06904   # weirdness: 3.46 nats
+viewterm weirdness -7 1 blur=200
+viewterm weirdness -6 1 blur=160
+view -0.30164 0.03786   # temperature: 2.08 nats
+viewterm temperature -10 1 blur=160
+viewterm temperature -8 1 blur=160
+view 0.32627 0.11190   # continentalness: 1.18 nats
+viewterm continentalness -9 1 blur=280
+viewterm continentalness -8 1 blur=280
+view 0.13894 0.11447   # erosion: 0.41 nats
+viewterm erosion -9 1 blur=160
+viewterm erosion -8 1 blur=160
+view 0.00000 0.20785 slope   # temperature: 1.65 nats
+viewterm temperature -10 1 blur=160
+viewterm temperature -8 1 blur=160
+view 0.00000 0.28778 slope   # humidity: 0.47 nats
+viewterm humidity -8 1 blur=160
+viewterm humidity -7 1 blur=160
+view 0.00668 0.08076   # humidity: 0.13 nats
+viewterm humidity -8 1 blur=112
+viewterm humidity -7 1 blur=112
+viewterm humidity -8 -1.6003 blur=280
+viewterm humidity -7 -1.6003 blur=280
+lean 11:15:3:256

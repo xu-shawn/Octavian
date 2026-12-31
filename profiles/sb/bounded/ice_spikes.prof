@@ -1,0 +1,71 @@
+# Ice spikes anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to the finds of a loose run; a strict scan and a soft bar.
+# Test run, floods lowered to count more finds: 413 patches of 3.86M+ and 11 of 4.41M+ in 662 s.
+target ice_spikes
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -1.451 blur=255
+coarse humidity -8 -10.000 blur=255
+gate humidity -8 0.5 0.135
+gate weirdness -7 0.500 0.2479
+gate temperature -10 0.500 0.3099
+gate continentalness -9 0.500 0.5
+phasesum 0.4585 temperature -10 0.296 humidity -8 1.000 humidity -7 0.119 continentalness -9 0.166 weirdness -7 0.434
+worthterm humidity -8 -72.41 blur=239
+worthterm continentalness -9 10.7 blur=231
+worthterm temperature -8 -11.46 blur=320
+worthterm temperature -10 -10.22 blur=307
+worthterm continentalness -8 11.13 blur=275
+worthterm humidity -7 -76.24 blur=246
+worthterm continentalness -7 9.381 blur=325
+worthterm weirdness -7 55 blur=227
+worthterm weirdness -6 54.35 blur=222
+worthterm erosion -9 3.8 blur=267
+worth 1 0 sub=4 keep=0.3
+seq 0.006
+joint 0.03
+fine humidity -8 -10.000
+fine temperature -10 -4.475
+fine weirdness -7 3.078
+fine humidity -7 -4.149
+fine continentalness -9 1.819
+fine weirdness -6 1.940
+fine erosion -8 1.590
+fine continentalness -7 0.753
+window 1500
+probe 16 6
+flood 16 conn8 2.394
+flood 8 conn8 2.595
+flood 4 2.799
+candidate 3.339
+table 256 256 exact screens=128:128
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 44 5 0.1 32 100000
+order 1
+view -0.42396 0.03854   # humidity: -0.314 +- 0.033 over patches, +- 0.065 over the world; 11.93 nats
+viewterm humidity -8 1 blur=292
+viewterm humidity -7 1 blur=292
+view -0.74645 0.10539   # temperature: -0.632 +- 0.097 over patches, +- 0.247 over the world; 3.78 nats
+viewterm temperature -10 1 blur=350
+viewterm temperature -8 1 blur=350
+view 0.47005 0.08501   # weirdness: 0.146 +- 0.047 over patches, +- 0.057 over the world; 3.30 nats
+viewterm weirdness -7 1 blur=204
+viewterm weirdness -6 1 blur=117
+view 0.42396 0.11252   # continentalness: 0.270 +- 0.090 over patches, +- 0.149 over the world; 1.83 nats
+viewterm continentalness -9 1 blur=248
+viewterm continentalness -8 1 blur=248
+viewterm continentalness -7 1 blur=248
+view 0.13769 0.13757   # erosion: 0.073 +- 0.100 over patches, +- 0.145 over the world; 0.24 nats
+viewterm erosion -9 1 blur=204
+viewterm erosion -8 1 blur=204
+view 0.00000 0.28017 slope   # humidity: +- 0.234 over patches, +- 0.425 over the world; 0.50 nats
+viewterm humidity -8 1 blur=161
+viewterm humidity -7 1 blur=161
+view 0.00000 0.44263 slope   # temperature: +- 0.363 over patches, +- 0.635 over the world; 0.44 nats
+viewterm temperature -10 1 blur=204
+viewterm temperature -8 1 blur=204
+lean 15:21.5:3:256:0:.5
+soft -7 63 9 0.17

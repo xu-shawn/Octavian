@@ -1,0 +1,65 @@
+# Old growth spruce taiga anywhere inside the world border, default world type.
+# Worlds by their joint worth; views at the centroids of 353 sampler patches of 5M; a soft bar set on 655 real patches of 3.7M or more.
+# Test run, floods lowered to count more finds: 111 patches of 4.3M+ and 33 of 4.6M+ in 660 s.
+target old_growth_spruce_taiga
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 10.000 blur=156
+coarse continentalness -9 2.258 blur=156
+coarse weirdness -7 -9.150 blur=156
+gate humidity -8 0.5 0.141
+gate weirdness -7 0.500 0.187
+gate continentalness -9 0.500 0.3802
+phasesum 0.3930 humidity -8 1.000 humidity -7 0.111 continentalness -9 0.153 weirdness -7 0.704
+worthterm humidity -8 85 blur=277
+worthterm humidity -7 85 blur=277
+worthterm weirdness -7 -65 blur=250
+worthterm weirdness -6 -55 blur=160
+worthterm continentalness -9 14 blur=277
+worthterm continentalness -8 14 blur=277
+worth 1 -1e30 sub=2
+seq 0.005
+fine humidity -8 10.000
+fine weirdness -7 -3.314
+fine continentalness -9 2.795
+fine temperature -10 -1.881
+fine weirdness -6 -1.883
+fine humidity -7 3.355
+fine continentalness -8 2.001
+fine weirdness -5 -2.107
+fine continentalness -7 0.827
+window 1500
+probe 16 6
+flood 16 conn8 2.243
+flood 8 conn8 2.735
+flood 4 2.966
+candidate 3.559
+table 256 256 exact screens=128:128
+scan 0.0003 1000 1024
+sites 64 0 80000
+share 44 5 0.3 16 100000
+order 1
+view 0.57662 0.05919
+viewterm humidity -8 1 blur=315
+viewterm humidity -7 1 blur=315
+view -0.56784 0.07779
+viewterm weirdness -7 1 blur=315
+viewterm weirdness -6 1 blur=176
+view 0.42021 0.11162
+viewterm continentalness -9 1 blur=315
+view -0.29312 0.03739
+viewterm temperature -10 1 blur=221
+viewterm temperature -8 1 blur=221
+view 0.00000 0.18369 slope
+viewterm temperature -10 1 blur=177
+viewterm temperature -8 1 blur=177
+view -0.07137 0.05217
+viewterm temperature -10 1 blur=420
+viewterm temperature -8 1 blur=420
+viewterm temperature -10 -0.63255 blur=221
+viewterm temperature -8 -0.63255 blur=221
+lean 36:37:6:512
+joint 0.1
+soft -7 80 7 0.18

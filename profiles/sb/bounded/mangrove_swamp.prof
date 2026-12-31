@@ -1,0 +1,66 @@
+# Mangrove swamp anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to the finds of a loose run.
+# Test run, floods lowered to count more finds: 211 patches of 16.9M+ and 10 of 19.2M+ in 661 s.
+target mangrove_swamp
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 2.680 blur=514
+coarse erosion -9 10.000 blur=514
+gate erosion -9 0.5 0.095
+gate temperature -10 0.500 0.5
+gate continentalness -9 0.500 0.5
+gate erosion -8 0.5 0.5
+phasesum 0.2497 erosion -9 1 erosion -8 .185 temperature -10 .386 continentalness -9 .329 weirdness -7 -.057 weirdness -6 -.082
+worthterm erosion -9 68.17 blur=513
+worthterm continentalness -9 27.45 blur=536
+worthterm temperature -10 17.26 blur=650
+worthterm temperature -8 27.37 blur=742
+worthterm continentalness -8 20.32 blur=500
+worthterm erosion -8 69.02 blur=549
+trait humidity -8 -523.5 blur=256
+trait erosion -8 1377 blur=256
+trait weirdness -7 -526.8 blur=128
+trait weirdness -6 -472.2 blur=64
+worth 1 0
+seq 0.006
+joint 0.04
+fine erosion -9 10.000
+fine temperature -10 4.297
+fine continentalness -9 2.729
+fine erosion -8 5.159
+fine continentalness -8 2.314
+window 3092
+probe 16 6
+flood 64 conn8 9.0
+flood 32 conn8 11.4
+flood 8 conn8 14.16
+flood 4 16.04
+candidate 17.64
+table 1024 1024 exact screens=512:512
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 104 5 0.1 32 100000
+soft -8 200 6 0.147
+order 1
+view 0.76918 0.08494   # erosion: 0.443 +- 0.064 under patches, +- 0.099 over the world; 10.15 nats
+viewterm erosion -9 1 blur=438
+view 0.58041 0.10808   # temperature: 0.399 +- 0.090 under patches, +- 0.160 over the world; 3.33 nats
+viewterm temperature -10 1 blur=626
+view 0.45544 0.10270   # continentalness: 0.215 +- 0.071 under patches, +- 0.097 over the world; 2.53 nats
+viewterm continentalness -9 1 blur=438
+view 0.00000 0.30342 slope   # erosion: 0.000 +- 0.280 under patches, +- 0.727 over the world; 1.06 nats
+viewterm erosion -9 1 blur=157
+viewterm erosion -8 1 blur=157
+view 0.27136 0.14998   # erosion: 0.061 +- 0.071 under patches, +- 0.081 over the world; 0.30 nats
+viewterm erosion -9 1 blur=250
+viewterm erosion -8 1 blur=250
+viewterm erosion -9 -1.4128 blur=438
+view 0.00000 2.03371 curve   # erosion: 0.000 +- 1.534 under patches, +- 2.338 over the world; 0.27 nats
+viewterm erosion -9 1 blur=157
+viewterm erosion -8 1 blur=157
+view 0.00000 0.65757 slope   # temperature: 0.000 +- 0.483 under patches, +- 0.710 over the world; 0.23 nats
+viewterm temperature -10 1 blur=157
+viewterm temperature -8 1 blur=157
+lean 17:19:6:512

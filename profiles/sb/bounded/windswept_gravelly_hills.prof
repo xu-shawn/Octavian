@@ -1,0 +1,62 @@
+# Windswept gravelly hills anywhere inside the world border, default world type.
+# Views at the centroids of 17,966 real patches, both octaves of weirdness in one; a mild choice of worlds, because one is cheap to scan.
+# Test run, floods lowered to count more finds: 312 patches of 1.0M+ and 81 of 1.06M+ in 660 s.
+target windswept_gravelly_hills
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -3.954 blur=80
+coarse humidity -8 -10.000 blur=80
+coarse continentalness -9 5.133 blur=80
+coarse erosion -9 5.844 blur=80
+gate erosion -9 0.5 0.15
+gate weirdness -7 0.5 0.134
+gate humidity -8 0.5 0.2398
+gate weirdness -6 0.5 0.414
+trait humidity -8 343.7 blur=110
+trait continentalness -9 49.74 blur=110
+trait weirdness -7 2048 blur=110
+trait weirdness -6 2008 blur=110
+seq 0.002
+fine erosion -9 10.000
+fine humidity -8 -9.577
+fine temperature -10 -5.463
+fine continentalness -9 5.577
+fine erosion -8 6.368
+fine humidity -7 -4.386
+fine continentalness -8 2.943
+fine continentalness -7 2.478
+window 1500
+probe 16 6
+flood 8 conn8 0.70
+flood 4 0.76
+candidate 0.862
+table 256 256 exact screens=128:128
+scan .0003 1000 1024
+sites 64 0 80000
+share 24 5 0.33 32 100000
+order 1
+view 0.55404 0.06905 abs
+viewterm weirdness -7 1 blur=125
+viewterm weirdness -6 1 blur=125
+view 0.47699 0.02490
+viewterm erosion -9 1 blur=125
+viewterm erosion -8 1 blur=125
+view -0.35945 0.06742
+viewterm humidity -8 1 blur=147
+view 0.57342 0.14775
+viewterm continentalness -9 1 blur=125
+view -0.66222 0.17801
+viewterm temperature -10 1 blur=125
+view 0.00000 0.20753 slope
+viewterm erosion -9 1 blur=77
+viewterm erosion -8 1 blur=77
+viewterm erosion -6 1 blur=77
+view -0.08897 0.02899
+viewterm erosion -9 1 blur=55
+viewterm erosion -8 1 blur=55
+viewterm erosion -6 1 blur=55
+viewterm erosion -9 -1.2221 blur=125
+viewterm erosion -8 -1.2221 blur=125
+lean 13:15:3:512

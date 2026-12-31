@@ -1,0 +1,71 @@
+# Snowy taiga anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to the finds of a loose run.
+# Test run, floods lowered to count more finds: 109 patches of 28.9M+ and 9 of 32.8M+ in 704 s.
+target snowy_taiga
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -5.8889 blur=827
+coarse continentalness -9 7.5506 blur=827
+coarse humidity -8 9.9940 blur=653
+coarse erosion -9 2.2182 blur=827
+gate temperature -10 0.5 0.117
+gate continentalness -9 0.500 0.2181
+gate humidity -8 0.500 0.3303
+phasesum 0.2908 temperature -10 1.000 humidity -8 0.411 humidity -7 -0.078 continentalness -9 0.495 erosion -9 -0.088 weirdness -7 0.106
+worthterm temperature -10 -7.841 blur=926
+worthterm continentalness -9 10.07 blur=861
+worthterm humidity -8 18.18 blur=808
+worthterm erosion -9 4.199 blur=822
+worthterm weirdness -7 0.8018 blur=538
+worthterm continentalness -8 2.097 blur=957
+worthterm erosion -8 4.133 blur=947
+trait erosion -9 -1148 blur=827
+worth 4.995 0 sub=2 keep=0.16
+seq 0.01
+joint 0.015
+fine temperature -10 -10.000
+fine continentalness -9 4.695
+fine humidity -8 4.443
+fine erosion -9 1.800
+fine weirdness -7 1.511
+fine humidity -7 2.072
+fine continentalness -7 1.540
+fine weirdness -6 0.898
+fine continentalness -8 1.490
+fine temperature -8 -2.433
+fine erosion -8 0.655
+fine erosion -6 -2.071
+window 2604
+probe 16 6
+flood 64 conn8 9.549
+flood 32 conn8 14.49
+flood 16 conn8 19.57
+flood 8 conn8 23.1
+flood 4 23.87
+candidate 26.26
+table 1024 1024 exact screens=512:512
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 156 5 0.1 32 100000
+order 1
+view -0.91100 0.11593   # temperature: -0.536 +- 0.089 under patches, +- 0.139 over the world; 7.62 nats
+viewterm temperature -10 1 blur=827
+view 0.46887 0.08721   # continentalness: 0.213 +- 0.059 under patches, +- 0.080 over the world; 3.66 nats
+viewterm continentalness -9 1 blur=579
+view 0.18000 0.05829   # humidity: 0.118 +- 0.047 under patches, +- 0.080 over the world; 1.28 nats
+viewterm humidity -8 1 blur=207
+view -0.06481 0.04029   # humidity: -0.039 +- 0.031 under patches, +- 0.049 over the world; 0.46 nats
+viewterm humidity -8 1 blur=124
+viewterm humidity -8 -1.3937 blur=207
+view 0.00000 0.38887 slope   # temperature: 0.000 +- 0.329 under patches, +- 0.618 over the world; 0.54 nats
+viewterm temperature -10 1 blur=207
+viewterm temperature -8 1 blur=207
+view 0.07157 0.06621   # temperature: 0.029 +- 0.042 under patches, +- 0.055 over the world; 0.20 nats
+viewterm temperature -10 1 blur=579
+viewterm temperature -10 -1.2902 blur=827
+view 0.00000 0.21419 slope   # humidity: 0.000 +- 0.166 under patches, +- 0.263 over the world; 0.32 nats
+viewterm humidity -8 1 blur=207
+lean 12:13:6:512
+soft -8 200 6 0.20

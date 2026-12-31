@@ -1,0 +1,18 @@
+# Swamp at (0, 0), default world type.
+# Phases and discs fitted to 1,600 sampler worlds with a patch of 12.1M or more at the origin.
+# Test run, floods lowered to count more finds: 402 patches of 9.5M+ and 80 of 10.5M+ in 3204 s.
+target swamp
+world sb
+region origin
+y 256
+seeds ap
+gate erosion -9 0.500 0.078
+phasecost 3.087 erosion -9 0.5 7.201 continentalness -9 0.5 0.819 weirdness -7 0.0 0.573 weirdness -6 0.0 0.584 erosion -8 0.5 0.439 temperature -10 0.0 0.228
+disc erosion -9 0.5410 0.1121 294:g <= 4.053 z=2.71159
+disc erosion -9,-8 0.5778 0.1272 123:8,368:8 <= 4.278 z=2.48973
+flood 64 conn8 lowpass=-8 near=2 8.356
+flood 8 conn8 near=2 8.503
+flood 4 conn8 10.29
+window 3924
+gatecost 5.099 erosion -9 0.5 15 continentalness -9 0.5 1.97 weirdness -6 0 1.2 weirdness -7 0 1.3 erosion -8 0.5 1.5
+candidate 11.5

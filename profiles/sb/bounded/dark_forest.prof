@@ -1,0 +1,50 @@
+# Dark forest anywhere inside the world border, default world type.
+# Worlds by their joint worth; views at the patches' centroids; shares set for patches of 13M.
+# Test run, floods lowered to count more finds: 315 patches of 9.3M+ and 20 of 10.6M+ in 220 s.
+target dark_forest
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 10.000 blur=400
+coarse continentalness -9 1.886 blur=400
+worthterm continentalness -9 28 blur=436
+worthterm humidity -8 130.1 blur=436
+fine humidity -8 10.000
+fine continentalness -9 2.528
+fine humidity -7 3.773
+fine continentalness -8 1.699
+fine erosion -9 0.566
+fine continentalness -7 0.758
+window 2311
+probe 16 6
+flood 32 conn8 5.708
+flood 16 conn8 6.618
+flood 8 conn8 8.068
+flood 4 8.151
+candidate 8.966
+gate humidity -8 0.5 0.1500
+gate continentalness -9 0.500 0.4797
+gate humidity -7 0.500 0.1500
+worth 1 -1e30 sub=2
+seq 0.002
+joint 0.06
+table 256 256 exact
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 80 5 0.3 32 100000
+order 1
+view 0.34800 0.03168
+viewterm humidity -8 1 blur=440
+view 0.35020 0.09895
+viewterm continentalness -9 1 blur=440
+view 0.02449 0.04505
+viewterm temperature -10 1 blur=280
+viewterm temperature -8 1 blur=280
+view 0.00000 0.19338 slope
+viewterm temperature -10 1 blur=200
+viewterm temperature -8 1 blur=200
+view 0.00000 0.71316 curve
+viewterm temperature -10 1 blur=200
+viewterm temperature -8 1 blur=200
+lean 7.71:11.21:6:256

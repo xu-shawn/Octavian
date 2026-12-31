@@ -1,0 +1,12 @@
+# Old growth pine taiga behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target old_growth_pine_taiga
+world sb
+region origin
+y 256
+seeds ap
+cut weirdness -7,-6 >= -0.15
+flood 32 conn8 0.6441
+flood 8 conn8 2.247
+candidate 2.644
+window 2149

@@ -1,0 +1,18 @@
+# Front for jungle and bamboo jungle at (0, 0): jungle's own lines without its signed weirdness disc. It chooses the seeds for all of them in one
+# search.
+# In one family with the spruce front and four more profiles (family=1) about twice as fast as the eight one by one.
+# Its flood, candidate and window lines are not used. Needs a CUDA card. From the top folder:
+#   D=profiles/sb/fronts/jungle; bin/origin $D/front.prof:$D/jungle.prof:$D/bamboo_jungle.prof START 0 DIR THREADS
+target jungle
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.500 0.125
+gate weirdness -7 0.500 0.214
+phasecost 3.169 humidity -8 0.5 3.467 weirdness -7 0.5 2.496 continentalness -9 0.5 1.073 temperature -10 0.5 0.491 weirdness -5 0.0 0.341
+disc temperature -10 0.3723 0.1242 0:1 <= 3.844 z=1.5
+disc humidity -8 0.2409 0.0835 0:3,320:8 <= 4.313
+disc continentalness -9 0.2519 0.1045 0:2,240:8,480:8 <= 6.271 z=1.32886
+disc humidity -8 0.1832 0.0583 0:2,240:8,480:8 <= 7.414 z=1.69325
+disc temperature -10 0.3938 0.1294 240:8 <= 7.787 z=2.0837 var=0.0988

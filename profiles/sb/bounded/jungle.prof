@@ -1,0 +1,70 @@
+# Jungle anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to the finds of a loose run.
+# Test run, floods lowered to count more finds: 156 patches of 7.1M+ and 9 of 8M+ in 664 s.
+target jungle
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 1.696 blur=332
+coarse humidity -8 8.820 blur=332
+coarse continentalness -9 2.454 blur=332
+coarse weirdness -7 -10.000 blur=332
+gate humidity -8 0.500 0.1366
+gate weirdness -7 0.500 0.1366
+gate continentalness -9 0.5 0.428
+gate temperature -10 0.000 0.4682
+gate weirdness -6 0.500 0.5
+phasesum 0.7156 temperature -10 0.523 humidity -8 1.000 humidity -7 0.142 continentalness -9 0.659 erosion -9 -0.143 weirdness -7 0.503 weirdness -6 0.256
+worthterm humidity -8 87.67 blur=369
+worthterm temperature -10 17.36 blur=1126
+worthterm continentalness -9 18.1 blur=352
+worthterm weirdness -7 -82.74 blur=320
+worthterm humidity -7 127.9 blur=538
+worthterm weirdness -6 -67.51 blur=269
+worthterm continentalness -8 3.639 blur=308
+worth 1 0
+joint 0.1
+seq 0.03
+fine humidity -8 10.000
+fine temperature -10 3.713
+fine continentalness -9 4.483
+fine weirdness -7 -5.228
+fine weirdness -6 -2.462
+fine humidity -7 4.087
+fine continentalness -8 2.022
+fine erosion -9 0.964
+window 1552
+probe 16 6
+flood 32 conn8 3.619
+flood 16 conn8 4.609
+flood 8 conn8 5.188
+flood 4 5.284
+candidate 5.806
+table 512 512 exact screens=256:256
+scan 0.0004 1000 1024
+sites 64 0 80000
+share 56 5 0.1 12 100000
+soft -7 130 7 0.15
+order 1
+view 0.35818 0.04363   # humidity: 8.30 nats
+viewterm humidity -8 1 blur=354
+view -0.39316 0.06092   # weirdness: 3.64 nats
+viewterm weirdness -7 1 blur=320
+view 0.36801 0.08053   # continentalness: 2.63 nats
+viewterm continentalness -9 1 blur=405
+view 0.36631 0.04080   # temperature: 2.30 nats
+viewterm temperature -10 1 blur=283
+viewterm temperature -8 1 blur=283
+view 0.00000 0.15365 slope   # temperature: 1.75 nats
+viewterm temperature -10 1 blur=240
+viewterm temperature -8 1 blur=240
+view -0.07708 0.03928   # temperature: 0.67 nats
+viewterm temperature -10 1 blur=162
+viewterm temperature -8 1 blur=162
+viewterm temperature -10 -1.2083 blur=283
+viewterm temperature -8 -1.2083 blur=283
+view 0.00000 0.65952 curve   # temperature: 0.54 nats
+viewterm temperature -10 1 blur=240
+viewterm temperature -8 1 blur=240
+lean 31.4:29.4:8:512

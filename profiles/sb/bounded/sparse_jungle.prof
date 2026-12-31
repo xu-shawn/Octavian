@@ -1,0 +1,67 @@
+# Sparse jungle anywhere inside the world border, default world type.
+# Worlds by their traits in the gradient sequences, then by the worth of their exact octaves.
+# Test run, floods lowered to count more finds: 112 patches of 2.8M+ and 23 of 3M+ in 663 s.
+target sparse_jungle
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 3.771 blur=124
+coarse erosion -9 2.228 blur=124
+coarse weirdness -7 7.688 blur=124
+coarse temperature -10 2.454 blur=195
+coarse humidity -8 10.000 blur=195
+coarse weirdness -7 9.937 blur=195
+table 256 256 exact
+gate weirdness -7 0.5 0.146
+gate humidity -8 0.5 0.25
+phasesum 0.5019 humidity -8 0.675 humidity -7 0.234 continentalness -9 0.371 erosion -8 -0.175 weirdness -7 1.000 weirdness -6 0.259
+seqtrait humidity -8 802.4 blur=241
+seqtrait humidity -7 3526 blur=241
+seqtrait continentalness -9 85.79 blur=241
+seqtrait erosion -8 -484.6 blur=241
+seqtrait weirdness -7 3399 blur=241
+seqtrait weirdness -6 2850 blur=241
+worthterm weirdness -7 55 blur=241
+worthterm weirdness -6 55 blur=241
+worthterm humidity -8 26.7 blur=241
+worthterm continentalness -9 11.9 blur=268
+worth 1 -1e30 sub=2
+joint 0.166667
+seq 0.0003
+scan 0.005 1000 1024
+fine weirdness -7 10.000
+fine temperature -10 6.571
+fine continentalness -9 6.577
+fine humidity -8 8.915
+fine weirdness -6 4.825
+fine erosion -9 3.931
+fine continentalness -8 3.207
+fine weirdness -5 6.654
+fine humidity -7 3.251
+fine erosion -8 2.294
+window 1500
+sites 64 0 80000
+probe 16 6
+flood 16 conn8 1.365
+flood 8 conn8 1.706
+flood 4 1.834
+candidate 2.133
+share 36 5 0.05 32 41
+soft -6 72 7 0 1250 -8 3 2
+view 0.41759 0.06759   # weirdness: 4.57 nats
+viewterm weirdness -7 1 blur=241
+viewterm weirdness -6 1 blur=168
+view 0.16950 0.03980   # humidity: 2.01 nats
+viewterm humidity -8 1 blur=241
+view 0.36113 0.04069   # temperature: 2.23 nats
+viewterm temperature -10 1 blur=214
+viewterm temperature -8 1 blur=214
+view 0.37193 0.10865   # continentalness: 1.55 nats
+viewterm continentalness -9 1 blur=268
+view 0.23366 0.10449   # erosion: 0.78 nats
+viewterm erosion -9 1 blur=168
+viewterm erosion -8 1 blur=168
+view 0.00000 0.21375 slope   # temperature: 1.55 nats
+viewterm temperature -10 1 blur=168
+viewterm temperature -8 1 blur=168

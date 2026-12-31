@@ -1,0 +1,68 @@
+# Old growth pine taiga anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to 2,620 patches of 3.6M or more among loosely chosen worlds; a soft bar before the floods.
+# Test run, floods lowered to count more finds: 293 patches of 4.16M+ and 17 of 4.72M+ in 690 s.
+target old_growth_pine_taiga
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 10.000 blur=249
+coarse continentalness -9 2.161 blur=249
+coarse weirdness -7 9.459 blur=249
+gate humidity -8 0.5 0.136
+gate weirdness -7 0.500 0.1711
+gate continentalness -9 0.500 0.5
+gate erosion -9 0.000 0.448
+gate humidity -7 0.500 0.5
+phasesum 0.3675 humidity -8 1.000 humidity -7 0.113 continentalness -9 0.195 weirdness -7 0.344
+worthterm continentalness -9 14.4 blur=285
+worthterm humidity -8 78.0 blur=250
+worthterm humidity -7 80.0 blur=285
+worthterm weirdness -7 64.0 blur=230
+worthterm weirdness -6 25.0 blur=110
+worth 1 0 sub=2
+seq 0.008
+joint 0.045
+fine humidity -8 10.000
+fine continentalness -9 3.138
+fine weirdness -7 3.694
+fine temperature -10 -2.139
+fine weirdness -6 1.947
+fine humidity -7 3.353
+fine continentalness -8 1.821
+fine continentalness -7 1.626
+window 1500
+probe 16 6
+flood 16 conn8 2.651
+flood 8 conn8 3.192
+flood 4 3.611
+candidate 3.538
+table 256 256 exact screens=128:128
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 40 5 0.1 32 100000
+soft -7 56 9 .2
+order 1
+view 0.52872 0.06318   # humidity: 0.317 +- 0.049 under patches, +- 0.077 over the world; 8.56 nats
+viewterm humidity -8 1 blur=219
+view 0.44475 0.08605   # weirdness: 0.198 +- 0.057 under patches, +- 0.077 over the world; 2.67 nats
+viewterm weirdness -7 1 blur=125
+view 0.63622 0.16293   # continentalness: 0.225 +- 0.097 under patches, +- 0.120 over the world; 1.78 nats
+viewterm continentalness -9 1 blur=313
+view -0.29349 0.06459   # temperature: -0.279 +- 0.063 under patches, +- 0.288 over the world; 1.51 nats
+viewterm temperature -10 1 blur=219
+viewterm temperature -8 1 blur=219
+view 0.00913 0.19874   # erosion: 0.006 +- 0.155 under patches, +- 0.249 over the world; 0.16 nats
+viewterm erosion -9 1 blur=78
+viewterm erosion -8 1 blur=78
+view 0.00000 0.25923 slope   # temperature: 0.000 +- 0.246 under patches, +- 0.772 over the world; 1.39 nats
+viewterm temperature -10 1 blur=125
+viewterm temperature -8 1 blur=125
+view 0.00000 0.59660 slope   # humidity: 0.000 +- 0.528 under patches, +- 1.131 over the world; 0.74 nats
+viewterm humidity -8 1 blur=78
+viewterm humidity -7 1 blur=78
+view -0.10243 0.06977   # temperature: -0.026 +- 0.035 under patches, +- 0.041 over the world; 0.22 nats
+viewterm temperature -10 1 blur=313
+viewterm temperature -10 -0.81871 blur=219
+viewterm temperature -8 -0.81871 blur=219
+lean 16:18:6:512

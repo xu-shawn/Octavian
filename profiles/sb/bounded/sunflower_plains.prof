@@ -1,0 +1,63 @@
+# Sunflower plains anywhere inside the world border, default world type.
+# The sequences as a cheap first cut, then the best 3% by the joint worth; wide views.
+# Test run, floods lowered to count more finds: 308 patches of 3.4M+ and 12 of 3.85M+ in 660 s.
+target sunflower_plains
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 -10.000 blur=224
+coarse continentalness -9 1.797 blur=224
+coarse weirdness -7 9.584 blur=224
+gate humidity -8 0.5 0.122
+gate weirdness -7 0.500 0.1613
+gate humidity -7 0.500 0.5
+gate continentalness -9 0.500 0.5
+worthterm humidity -8 -73.775 blur=258
+worthterm humidity -7 -73.775 blur=258
+worthterm weirdness -7 70 blur=250
+worthterm weirdness -6 70 blur=250
+worthterm continentalness -9 12 blur=258
+worthterm continentalness -8 12 blur=258
+worth 1 -1e30 sub=2
+seq 0.0045
+joint 0.03
+fine humidity -8 -10.000
+fine weirdness -7 3.428
+fine continentalness -9 2.395
+fine humidity -7 -3.615
+fine weirdness -6 1.610
+fine erosion -9 1.012
+window 1500
+probe 16 6
+flood 16 conn8 1.915
+flood 8 conn8 2.304
+flood 4 2.521
+candidate 2.986
+table 256 256 exact screens=128:128
+scan 0.0025 1000 1024
+sites 64 0 80000
+share 40 5 0.1 32 100000
+order 1
+view -0.47707 0.04814   # humidity: -0.321 +- 0.039 at the best place of patches, +- 0.069 over the world; 11.03 nats
+viewterm humidity -8 1 blur=280
+viewterm humidity -7 1 blur=280
+view 0.35654 0.05991   # weirdness: 0.112 +- 0.034 at the best place of patches, +- 0.041 over the world; 3.85 nats
+viewterm weirdness -7 1 blur=280
+viewterm weirdness -6 1 blur=177
+view 0.32188 0.09942   # continentalness: 0.200 +- 0.078 at the best place of patches, +- 0.127 over the world; 1.41 nats
+viewterm continentalness -9 1 blur=280
+viewterm continentalness -8 1 blur=280
+view 0.14563 0.08764   # erosion: 0.122 +- 0.080 at the best place of patches, +- 0.199 over the world; 0.68 nats
+viewterm erosion -9 1 blur=144
+viewterm erosion -8 1 blur=144
+view 0.02552 0.04045   # temperature: 0.025 +- 0.040 at the best place of patches, +- 0.300 over the world; 1.53 nats
+viewterm temperature -10 1 blur=177
+viewterm temperature -8 1 blur=177
+view 0.00000 0.20986 slope   # temperature: 0.000 +- 0.201 at the best place of patches, +- 0.682 over the world; 1.53 nats
+viewterm temperature -10 1 blur=177
+viewterm temperature -8 1 blur=177
+view 0.00000 0.42522 slope   # erosion: 0.000 +- 0.342 at the best place of patches, +- 0.573 over the world; 0.39 nats
+viewterm erosion -9 1 blur=177
+viewterm erosion -8 1 blur=177
+lean 15:20:6:256

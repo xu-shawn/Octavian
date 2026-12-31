@@ -1,0 +1,35 @@
+# Snowy slopes anywhere, past the world border too (to 100M quarts from the origin), default world type.
+# An example of region unbounded: the scan goes over residue classes of the noise's period (docs/DESIGN.md). It runs on the CPU alone and is not tuned like the others.
+target snowy_slopes
+world sb
+region unbounded
+y 256
+seeds direct
+# narrow: scanning a world costs about 0.1 s
+gate erosion -9 0.5 0.05
+gate humidity -8 0.5 0.06
+gate temperature -10 0.5 0.08
+# the scan's score: the broad octaves, signs from what the biome needs (cold, eroded, inland)
+coarse temperature -10 -10
+coarse erosion -9 -11.9
+coarse continentalness -9 5.1
+table 256 128
+scan 0.01 512 1024
+# the fine score: a logistic fit of patches of 1.5M or more against random points, on nine octaves
+fine temperature -10 -10
+fine temperature -8 -6.3
+fine humidity -8 -8.9
+fine humidity -7 -6
+fine erosion -9 -11.9
+fine erosion -8 -7.5
+fine continentalness -9 5.1
+fine continentalness -8 3.2
+fine continentalness -7 1.9
+sites 64 2 96
+probe 16 4
+flood 16 2.5
+flood 8 3.8
+flood 4 4.5
+candidate 5.0
+window 1500
+radius 100000000

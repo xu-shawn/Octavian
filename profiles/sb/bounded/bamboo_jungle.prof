@@ -1,0 +1,62 @@
+# Bamboo jungle anywhere inside the world border, default world type.
+# Worlds by their joint worth, fitted to real patches; views at the patches' centroids, weirdness of one sign.
+# Test run, floods lowered to count more finds: 361 patches of 3.8M+ and 20 of 4.4M+ in 660 s.
+target bamboo_jungle
+world sb
+region bounded
+y 256
+seeds ap
+coarse humidity -8 10.000 blur=249
+coarse continentalness -9 1.915 blur=249
+coarse weirdness -7 8.602 blur=249
+gate humidity -8 0.5 0.091
+gate weirdness -7 0.5 0.202
+worthterm temperature -10 7 blur=340
+worthterm continentalness -9 8.6 blur=200
+worthterm humidity -8 69.3 blur=250
+worthterm humidity -7 60 blur=250
+worthterm weirdness -7 60 blur=200
+worthterm weirdness -6 25 blur=150
+worthterm erosion -9 5 blur=200
+worth 1 0 sub=4 keep=0.25
+seq 0.003
+joint 0.04
+fine humidity -8 10.000
+fine weirdness -7 3.861
+fine temperature -10 2.349
+fine continentalness -9 2.425
+fine weirdness -6 2.089
+fine erosion -9 1.459
+fine humidity -7 3.313
+window 1500
+probe 16 6
+flood 16 conn8 2.2
+flood 8 conn8 3.0
+flood 4 3.1
+candidate 3.5
+table 256 256 exact screens=128:128
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 44 5 0.1 32 100000
+order 1
+view 0.41308 0.04335   # humidity: 0.294 +- 0.037 over patches, +- 0.068 over the world; 9.56 nats
+viewterm humidity -8 1 blur=293
+viewterm humidity -7 1 blur=293
+view 0.40418 0.07343   # weirdness: 0.144 +- 0.044 over patches, +- 0.055 over the world; 3.51 nats
+viewterm weirdness -7 1 blur=205
+viewterm weirdness -6 1 blur=117
+view 0.35838 0.04219   # temperature: 0.349 +- 0.042 over patches, +- 0.262 over the world; 2.24 nats
+viewterm temperature -10 1 blur=205
+viewterm temperature -8 1 blur=205
+view 0.37680 0.11407   # continentalness: 0.224 +- 0.088 over patches, +- 0.138 over the world; 1.47 nats
+viewterm continentalness -9 1 blur=249
+viewterm continentalness -8 1 blur=249
+viewterm continentalness -7 1 blur=249
+view 0.19393 0.12584   # erosion: 0.128 +- 0.102 over patches, +- 0.176 over the world; 0.48 nats
+viewterm erosion -9 1 blur=161
+viewterm erosion -8 1 blur=161
+view 0.00000 0.23310 slope   # temperature: +- 0.222 over patches, +- 0.722 over the world; 1.45 nats
+viewterm temperature -10 1 blur=161
+viewterm temperature -8 1 blur=161
+soft -7 56 9 0.2
+lean 15.6:17.6:6:512

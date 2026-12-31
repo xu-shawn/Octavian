@@ -1,0 +1,32 @@
+# Meadow at (0, 0), default world type.
+# Phase windows and soft areas, fitted to 2,000 sampler worlds with a patch of 2.0M or more at the origin.
+# Test run, floods lowered to count more finds: 118 patches of 1.51M+ in 7200 s.
+target meadow
+world sb
+region origin
+y 256
+seeds ap
+gate weirdness -7 0.500 0.108
+gate continentalness -9 0.500 0.293
+gate weirdness -6 0.500 0.379
+phasecost 16.464 weirdness -7 0.5 4.717 continentalness -9 0.5 1.402 weirdness -6 0.5 0.501 weirdness -5 0.0 0.337 continentalness -8 0.5 0.116
+areablur 140
+areagrid 199.5 282.7 <= -20.961
+areachannel weirdness 0.3083 0.0528 abs
+areachannel continentalness 0.7043 0.1249
+areachannel erosion -0.2626 0.0984
+areachannel temperature -0.0264 0.1211
+areachannel humidity -0.1147 0.0863
+area continentalness -9 <= -21.762 -22.790
+area weirdness -7 <= -22.390 -23.665
+area erosion -9 <= -24.655 -22.146
+area temperature -10 <= -22.224 -25.151
+area humidity -8 <= -22.794 -22.816
+area continentalness -8 <= -22.918 -25.659
+area erosion -8 <= -23.427 -23.454
+area temperature -8 <= -23.385 -23.502
+count 40 8 -5 32:3,64:8,96:13
+flood 4 conn8 lowpass=-5 near=2 1.023
+flood 4 conn8 0.7565
+candidate 1.906
+window 1596

@@ -1,0 +1,30 @@
+# Ice caves at (0, 0), default world type.
+# Phases and soft areas fitted to 1,320 sampler worlds with a patch of 15M or more at the origin.
+# Test run, floods lowered to count more finds: 52 patches of 13M+ and 11 of 14M+ in 5400 s.
+target ice_caves
+world sb
+region origin
+y -16
+seeds ap
+gate temperature -10 0.500 0.149
+gate weirdness -7 0.500 0.190
+gate continentalness -9 0.500 0.337
+phasecost 14.925 temperature -10 0.5 3.223 weirdness -7 0.5 2.894 continentalness -9 0.5 2.154 temperature -8 0.5 0.089 weirdness -6 0.5 0.536 weirdness -5 0.0 0.063
+areablur 382
+areagrid 546.3 774.1 <= -19.030
+areachannel temperature -0.9910 0.1404
+areachannel continentalness -0.3314 0.0785
+areachannel erosion 0.0604 0.1183
+area temperature -10 <= -20.377 -21.545
+area continentalness -9 <= -22.617 -24.246
+area erosion -9 <= -21.338 -21.327
+area continentalness -8 <= -21.353 -21.486
+area temperature -8 <= -21.523 -21.548
+area erosion -8 <= -21.565 -21.552
+area continentalness -7 <= -21.531 -21.472
+flood 48 conn8 lowpass=-5 near=2 4.921
+flood 16 conn8 12.75
+flood 8 conn8 near=2 4.398
+flood 4 conn8 12.75
+candidate 15
+window 4370

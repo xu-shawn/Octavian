@@ -1,0 +1,15 @@
+# Windswept hills behind front.prof, which has asked for what the set has in common: here only what sets this biome apart, its floods and its candidate.
+# Without the front it has no gate: do not run it alone.
+target windswept_hills
+world sb
+region origin
+y 256
+seeds ap
+cut temperature -10 >= -0.22
+cut temperature -10 <= 0.23
+cut humidity -8,-7 <= 0.11
+flood 16 conn8 0.06766
+flood 8 conn8 0.1906
+flood 4 conn8 0.6569
+candidate 0.7728
+window 1058

@@ -1,0 +1,20 @@
+# Taiga at (0, 0), default world type.
+# Phases and discs fitted to 1,218 real patches of 4.4M or more, six random cells of each as the origin.
+# Test run, floods lowered to count more finds: 180 patches of 6.2M+ and 26 of 7.0M+ in 700 s.
+target taiga
+world sb
+region origin
+y 256
+seeds ap
+gate humidity -8 0.5 0.122
+gate continentalness -9 0.5 0.365
+phasecost 2.545 temperature -10 0.5 1.391 temperature -8 0.5 0.252 humidity -8 0.5 1.625 humidity -7 0.5 0.452 continentalness -9 0.5 1.000
+disc temperature -10 -0.4987 0.1621 453:8 <= 4.271 z=0.92
+disc humidity -8 0.7939 0.1655 226:8,453:8 <= 13.643 z=1.09
+disc continentalness -9 0.5700 0.1836 226:8,453:8 <= 16.380 z=0.78
+disc humidity -8 0.5349 0.2696 0:1 <= 16.208 z=1.71
+count 94 8 -5 32:2,64:6,96:9,128:13,160:18
+flood 16 conn8 lowpass=-5 near=2 2.26
+flood 8 conn8 7.0
+candidate 8.0
+window 3742

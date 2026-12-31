@@ -1,0 +1,65 @@
+# Swamp anywhere inside the world border, default world type.
+# One combined sum of phases in the gate, then the joint worth; a soft bar in front of the floods.
+# Test run, floods lowered to count more finds: 222 patches of 18.0M+ and 12 of 20.3M+ in 660 s.
+target swamp
+world sb
+region bounded
+y 256
+seeds ap
+coarse continentalness -9 4.554 blur=551
+coarse erosion -9 10.000 blur=551
+gate erosion -9 0.5 0.16
+gate erosion -8 0.5 0.5
+gate continentalness -9 0.5 0.5
+phasesum 0.1009 continentalness -9 0.29 erosion -9 1.0 erosion -8 0.183 weirdness -7 -0.092 weirdness -6 -0.092
+worthterm continentalness -9 27.458 blur=481
+worthterm erosion -9 64 blur=481
+worthterm continentalness -8 27.458 blur=481
+worthterm erosion -8 64 blur=481
+trait weirdness -7 -165 blur=1
+trait weirdness -6 -165 blur=1
+worth 1 0 sub=1 keep=0.18
+seq 0.0065
+joint 0.03
+fine erosion -9 10.000
+fine continentalness -9 2.863
+fine erosion -8 4.443
+fine temperature -10 -0.880
+fine continentalness -8 1.503
+fine continentalness -7 1.357
+window 3265
+probe 16 6
+flood 64 conn8 10.5
+flood 32 conn8 13.9
+flood 16 conn8 16.58
+flood 8 conn8 17.44
+flood 4 17.7
+candidate 19.47
+table 1024 1024 exact screens=512:512
+scan 0.0012 1000 1024
+sites 64 0 80000
+share 112 5 0.1 32 100000
+order 1
+view 0.84649 0.09290   # erosion: 0.427 +- 0.066 under patches, +- 0.094 over the world; 10.47 nats
+viewterm erosion -9 1 blur=471
+view 0.39497 0.09358   # continentalness: 0.192 +- 0.065 under patches, +- 0.091 over the world; 2.31 nats
+viewterm continentalness -9 1 blur=471
+view -0.11539 0.09273   # temperature: -0.102 +- 0.087 under patches, +- 0.254 over the world; 0.71 nats
+viewterm temperature -10 1 blur=269
+viewterm temperature -8 1 blur=269
+view 0.00000 0.33059 slope   # erosion: 0.000 +- 0.296 under patches, +- 0.670 over the world; 0.83 nats
+viewterm erosion -9 1 blur=168
+viewterm erosion -8 1 blur=168
+view 0.00000 0.26431 slope   # temperature: 0.000 +- 0.233 under patches, +- 0.497 over the world; 0.73 nats
+viewterm temperature -10 1 blur=269
+viewterm temperature -8 1 blur=269
+view 0.20443 0.12378   # erosion: 0.057 +- 0.065 under patches, +- 0.077 over the world; 0.29 nats
+viewterm erosion -9 1 blur=269
+viewterm erosion -8 1 blur=269
+viewterm erosion -9 -1.422 blur=471
+view -0.05511 0.06856   # temperature: -0.030 +- 0.050 under patches, +- 0.074 over the world; 0.20 nats
+viewterm temperature -10 1 blur=673
+viewterm temperature -10 -0.38277 blur=269
+viewterm temperature -8 -0.38277 blur=269
+lean 15:17:6:512
+soft -8 200 6 0.15

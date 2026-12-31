@@ -1,0 +1,63 @@
+# Snowy beach anywhere inside the world border, default world type.
+# One phase sum in place of windows, fitted to 3,279 patches of 0.43M or more from runs without a gate; many places a world and three passes of the soft
+# area.
+# Test run, floods lowered to count more finds: 40 patches of 0.62M+ and 10 of 0.67M+ in 672 s.
+target snowy_beach
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 1
+coarse temperature -8 1
+coarse continentalness -9 1
+coarse continentalness -8 1
+coarse continentalness -7 1
+coarse erosion -9 1
+coarse erosion -8 1
+phasesum -1.3030 temperature -10 0.55 continentalness -7 0.857 continentalness -6 0.45 weirdness -7 -0.917 weirdness -6 -1 erosion -8 0.2 erosion -9 0.25
+fine temperature -10 1
+fine temperature -8 1
+fine continentalness -9 1
+fine continentalness -8 1
+fine continentalness -7 1
+fine erosion -9 1
+fine erosion -8 1
+sites 64 0 210000
+share 16 10 0.05 220 600
+window 1500
+probe 2 24
+flood 4 conn8 0.2812
+candidate 0.55
+soft -5 28 7 0 6000 -7 2
+soft3 -4 24 10 0
+table 128 128 exact
+scan 0.005 14000 512
+view -0.94263 0.17105   # temperature: -0.759 +- 0.154 under patches, +- 0.348 over the world; 2.79 nats
+viewterm temperature -10 1 blur=170
+viewterm temperature -8 1 blur=170
+view -0.14999 0.05050   # continentalness: -0.146 +- 0.050 under patches, +- 0.314 over the world; 1.46 nats
+viewterm continentalness -9 1 blur=45
+viewterm continentalness -8 1 blur=45
+viewterm continentalness -7 1 blur=45
+viewterm continentalness -6 1 blur=45
+view 0.34716 0.19170   # erosion: 0.241 +- 0.160 under patches, +- 0.289 over the world; 0.59 nats
+viewterm erosion -9 1 blur=45
+viewterm erosion -8 1 blur=45
+view 0.00000 0.81087 slope   # continentalness: 0.000 +- 0.754 under patches, +- 2.051 over the world; 1.14 nats
+viewterm continentalness -9 1 blur=45
+viewterm continentalness -8 1 blur=45
+viewterm continentalness -7 1 blur=45
+viewterm continentalness -6 1 blur=45
+view -0.06113 0.07512   # weirdness: -0.042 +- 0.063 under patches, +- 0.113 over the world; 0.31 nats
+viewterm weirdness -7 1 blur=45
+viewterm weirdness -6 1 blur=45
+view -0.07710 0.07459   # continentalness: -0.047 +- 0.058 under patches, +- 0.094 over the world; 0.29 nats
+viewterm continentalness -9 1 blur=170
+viewterm continentalness -8 1 blur=170
+viewterm continentalness -9 -0.50143 blur=45
+viewterm continentalness -8 -0.50143 blur=45
+viewterm continentalness -7 -0.50143 blur=45
+viewterm continentalness -6 -0.50143 blur=45
+view 0.00000 1.91429 slope   # weirdness: 0.000 +- 1.341 under patches, +- 1.879 over the world; 0.18 nats
+viewterm weirdness -7 1 blur=45
+viewterm weirdness -6 1 blur=45

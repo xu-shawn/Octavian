@@ -1,0 +1,22 @@
+# Snowy plains at (0, 0), default world type.
+# Phases and discs for patches of 36M or more: the values fitted to 2,400 real patches moved to the origin, the limits by the price of each stage.
+# Test run, floods lowered to count more finds: 343 patches of 20.4M+ and 12 of 25.5M+ in 902 s.
+target snowy_plains
+world sb
+region origin
+y 256
+seeds ap
+gate temperature -10 0.500 0.126
+gate continentalness -9 0.500 0.35
+gate humidity -8 0.500 0.4
+phasecost 2.35 temperature -10 0.5 5.965 continentalness -9 0.5 1.571 humidity -8 0.5 0.948
+disc temperature -10 -0.8721 0.1878 0:1 <= 4.8 z=1
+disc temperature -10 -6.0429 0.6942 867:8 <= 37.3
+disc continentalness -9 0.3988 0.1581 217:8,650:8 <= 38.8
+disc humidity -8 -0.8627 0.2613 217:8,650:8 <= 42.5
+disc humidity -8,-7 -0.3358 0.1905 0:1 <= 43.4
+flood 64 conn8 lowpass=-8 near=1 10
+flood 32 conn8 19
+flood 16 conn8 20
+candidate 29
+window 6937

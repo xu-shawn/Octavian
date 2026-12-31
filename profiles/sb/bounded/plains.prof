@@ -1,0 +1,43 @@
+# Plains anywhere inside the world border, default world type.
+# Worth terms with a blur each, and large shares of the worlds behind the sequences and the exact octaves.
+# Test run, floods lowered to count more finds: 499 patches of 21.4M+ and 24 of 24.9M+ in 709 s.
+target plains
+world sb
+region bounded
+y 256
+seeds ap
+coarse temperature -10 -1.047 blur=583
+coarse humidity -8 -10.000 blur=583
+coarse continentalness -9 3.509 blur=583
+table 256 256 exact
+gate humidity -8 0.500 0.1165
+gate continentalness -9 0.500 0.1553
+worthterm humidity -8 -101.9 blur=614
+worthterm continentalness -9 35.08 blur=720
+trait erosion -9 -328 blur=583
+trait weirdness -7 -4114 blur=583
+trait continentalness -7 -5560 blur=583
+trait weirdness -6 -1378 blur=583
+worth 1 0 sub=2
+seq 0.004 0.02
+joint 0.02
+scan 0.0025 500 1024
+fine humidity -8 -10.000
+fine continentalness -9 5.666
+fine temperature -10 -2.398
+fine humidity -7 -4.094
+fine continentalness -8 2.528
+fine erosion -9 1.279
+fine continentalness -7 1.942
+sites 64 0 80000
+window 2582
+share 108 5 0.05 179 233
+order 25.64
+probe 16 6
+flood 64 conn8 4.392
+flood 32 conn8 10.03
+flood 16 conn8 15.15
+flood 8 conn8 16.51
+flood 4 19.13
+candidate 21.04
+soft -8 300 5 0.173 1000 -9 3

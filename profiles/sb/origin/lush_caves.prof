@@ -1,0 +1,22 @@
+# Lush caves at (0, 0), default world type.
+# Humidity and continentalness blurred at 3 x 3 centres near the origin, fitted to 3,400 real patches of 12.5M or more, each weighed by the seeds that
+# could have found it.
+# Test run, floods lowered to count more finds: 658 patches of 16.5M+, 272 of 18M+ and 33 of 20M+ in 4010 s.
+target lush_caves
+world sb
+region origin
+y -16
+seeds ap
+gate humidity -8 0.500 0.0590
+phasecost -0.78 humidity -8 0.5 1.1867 humidity -7 0.5 0.1000 continentalness -9 0.5 0.1655
+areagrid 512 728 <= -0.78
+areablur 270
+areachannel humidity 1.26132 0.23048
+areachannel continentalness -0.55947 0.32966
+area humidity -8 <= -1.355 -2.261
+area continentalness -9 <= -2.453 -3.018
+area humidity -7 <= -3.204 -3.251
+flood 64 conn8 lowpass=-7 near=2 10
+flood 16 conn8 17
+candidate 21
+window 5528
